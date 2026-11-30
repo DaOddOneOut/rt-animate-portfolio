@@ -76,7 +76,7 @@ function MascotSwitcher() {
                 disabled={busy}
                 aria-pressed={on}
                 title={styles[id].name}
-                className={`group flex w-full flex-col items-center gap-1 rounded-[var(--btn-radius)] p-1 transition ${on ? 'bg-accent/15 ring-2 ring-accent' : 'hover:bg-accent/10'}`}
+                className={`group flex w-full flex-col items-center gap-1 rounded-[var(--tile-radius)] px-1 pb-1.5 pt-1 transition ${on ? 'bg-accent/15 ring-2 ring-accent' : 'hover:bg-accent/10'}`}
               >
                 <img src={`/mascots/${id}.thumb.webp`} alt="" width="160" height="160" loading="lazy" className="aspect-square w-full transition-transform group-hover:scale-105" />
                 <span className="text-center text-[0.7rem] leading-tight">{styles[id].name}</span>

@@ -408,6 +408,9 @@ export function styleVars(id, dark) {
   Object.assign(vars, {
     '--radius': sh.radius,
     '--btn-radius': sh.btnRadius,
+    // Pill-shaped styles (999px) would turn tall tiles (image + label) into ovals that cut through the
+    // label, so tiles cap the radius instead.
+    '--tile-radius': sh.btnRadius === '999px' ? '24px' : sh.btnRadius,
     '--border-w': sh.borderW,
     '--card-shadow': sh.cardShadow,
     '--btn-shadow': sh.btnShadow,
