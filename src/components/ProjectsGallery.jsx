@@ -1,5 +1,5 @@
 // src/components/ProjectsGallery.jsx
-// Two clearly separated sections: finished work (Real Projects) and Concepts & Explorations.
+// Sections: finished work (Real Projects), 3D & Motion, Spec Ads, then Concepts & Explorations.
 // Concept and in-development items always carry a visible status badge and a note about the visual.
 import { useCallback, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
@@ -8,6 +8,7 @@ import { realProjects, conceptProjects, STATUS } from '../data/projects';
 import { useStyleEngine } from '../theme/StyleContext';
 import ProjectMediaCard from './ProjectMediaCard';
 import ProjectLightbox from './ProjectLightbox';
+import MotionWork from './MotionWork';
 
 function ProjectCard({ project, index, onOpen }) {
   const { styles } = useStyleEngine();
@@ -112,6 +113,8 @@ export default function ProjectsGallery() {
           </>
         }
       />
+
+      <MotionWork />
 
       <Section
         id="concepts"
