@@ -83,12 +83,12 @@ const featured = [
           title: 'Mascot',
           text: [
             'The primary RT.Animation mascot is a character with short locks, glasses and a goatee, wearing a black hoodie, a blue shirt and gold-trimmed headphones that carry the RT. mark. He appears on the banners alongside the logo and on the home page.',
-            'An earlier version of the character is kept as an archived variation.',
+            'An earlier version of the character, in a cream vest and tie, is redrawn in ten animation styles for the style picker on the home page.',
           ],
           note: 'AI-assisted character design under owner creative direction.',
           figures: [
             { file: 'mascot', caption: 'Primary RT.Animation mascot, shown on midnight navy.' },
-            { file: 'archived-variation', caption: 'Archived character variation: the earlier version of the mascot, no longer in primary use.', badge: 'Archived', small: true },
+            { file: 'archived-variation', caption: 'Style-picker character: the earlier vest version of the mascot, shown in its original style.', badge: 'Style picker', small: true },
           ],
         },
         {
@@ -134,7 +134,7 @@ const featured = [
             'Primary mascot (transparent PNG, 1122 × 1402): in use on the banners and the home page.',
             'Facebook banner (PNG export, 2172 × 724), with Illustrator masters RT_Banner.ai and RT_Banner_Master_v2.ai (Illustrator 27.4): in use.',
             'Outlined vector of the RT. mark (RT_Logo_Outlined.svg, 950.87 × 485.9): received; single-color source for future exports.',
-            'Earlier mascot version: archived character variation.',
+            'Earlier mascot version (vest and tie): used in ten styles for the home-page style picker.',
             'YouTube banner (1672 × 941): concept; final export and crop to be confirmed.',
           ],
         },

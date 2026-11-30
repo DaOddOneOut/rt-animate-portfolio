@@ -1,8 +1,7 @@
 // src/pages/Home.jsx
 import { Link } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { Helmet } from 'react-helmet';
-import StyleReel from '../theme/StyleReel';
 import { useStyleEngine } from '../theme/StyleContext';
 import { realProjects } from '../data/projects';
 import links from '../data/links';
@@ -57,45 +56,67 @@ function LatestWork() {
   );
 }
 
-// Ten versions of the mascot, one per animation style. Clicking one re-skins the whole site in that
-// style; the choice is saved (localStorage, via the style engine) and carries to every page.
-function MascotSwitcher() {
+// One section for the style engine: ten versions of the mascot (the earlier vest character, kept as
+// the style-picker character), one per animation style. Clicking one re-skins the whole site; the
+// choice is saved (localStorage, via the style engine) and carries to every page. Replaces the older
+// "Ten ways to draw one story" reel, which offered the same choice twice.
+function StyleSection() {
   const { styles, order, active, mode, busy, setMode } = useStyleEngine();
+  const s = styles[active];
   return (
-    <section aria-labelledby="mascot-switch-title" className="mx-auto max-w-6xl px-4 pb-4">
-      <h2 id="mascot-switch-title" className="t-h3 mb-1">Pick a style</h2>
-      <p className="mb-4 text-sm text-muted">Tap a mascot to redraw the whole site in that style. Your pick stays on every page.</p>
-      <ul className="grid grid-cols-5 gap-2 sm:gap-3 lg:grid-cols-10">
+    <section id="styles" aria-labelledby="styles-title" className="mx-auto max-w-6xl scroll-mt-24 px-4 py-14">
+      <h2 id="styles-title" className="t-h1">
+        One character, <span className="scribble text-accent-ink">ten styles</span>
+      </h2>
+      <p className="mt-5 max-w-3xl text-lg text-muted">
+        Tap a version of the character and the whole site redraws itself in that style. Your pick stays on every page. Left alone, each page opens in its own style.
+      </p>
+
+      <div className="mt-6 flex flex-wrap gap-3">
+        <button type="button" className={`btn ${mode === 'auto' ? '' : 'btn-ghost'}`} disabled={busy} aria-pressed={mode === 'auto'} onClick={() => setMode('auto')}>
+          Auto: a style per page
+        </button>
+        <button type="button" className={`btn ${mode === 'shuffle' ? '' : 'btn-ghost'}`} disabled={busy} aria-pressed={mode === 'shuffle'} onClick={() => setMode('shuffle')}>
+          Shuffle every page
+        </button>
+      </div>
+
+      <ul className="mt-8 grid grid-cols-4 gap-1.5 sm:grid-cols-5 sm:gap-3 lg:grid-cols-10">
         {order.map((id) => {
           const on = active === id && mode === id;
           return (
-            <li key={id}>
+            <li key={id} className="min-w-0">
               <button
                 type="button"
                 onClick={() => setMode(id)}
                 disabled={busy}
                 aria-pressed={on}
                 title={styles[id].name}
-                className={`group flex w-full flex-col items-center gap-1 rounded-[var(--tile-radius)] px-1 pb-1.5 pt-1 transition ${on ? 'bg-accent/15 ring-2 ring-accent' : 'hover:bg-accent/10'}`}
+                className={`group flex w-full flex-col items-center gap-1 overflow-hidden rounded-[var(--tile-radius)] px-0.5 pb-1.5 pt-1 sm:px-1 transition ${on ? 'bg-accent/15 ring-2 ring-accent' : 'hover:bg-accent/10'}`}
               >
                 <img src={`/mascots/${id}.thumb.webp`} alt="" width="160" height="160" loading="lazy" className="aspect-square w-full transition-transform group-hover:scale-105" />
-                <span className="text-center text-[0.7rem] leading-tight">{styles[id].name}</span>
+                <span className="w-full text-center font-sans text-[10.5px] normal-case leading-tight tracking-normal sm:text-[11px]" style={{ fontFamily: "system-ui, -apple-system, 'Segoe UI', sans-serif" }}>{styles[id].name}</span>
               </button>
             </li>
           );
         })}
       </ul>
-      {mode !== 'auto' && (
-        <button type="button" className="mt-3 text-sm text-accent-ink underline underline-offset-4" disabled={busy} onClick={() => setMode('auto')}>
-          Back to Auto (a different style on each page)
-        </button>
-      )}
+
+      <div className="card mt-8 grid items-center gap-5 p-5 sm:grid-cols-[9rem_1fr]" aria-live="polite">
+        <img src={`/mascots/${active}.webp`} alt={`The style-picker character drawn in the ${s.name} style`} width="800" height="800" className="mx-auto aspect-square w-36" />
+        <div>
+          <p className="text-sm text-muted">{mode === 'auto' ? 'This page is drawn in' : mode === 'shuffle' ? 'Shuffled to' : 'Showing'}</p>
+          <h3 className="t-h2">{s.name}</h3>
+          <span className="chip mt-2">{s.tag}</span>
+          <p className="mt-3 text-muted">{s.blurb}</p>
+          <p className="mt-1 text-sm italic text-muted">Think: {s.refs}</p>
+        </div>
+      </div>
     </section>
   );
 }
 
 export default function Home() {
-  const { styles, active } = useStyleEngine();
 
   return (
     <>
@@ -149,20 +170,15 @@ export default function Home() {
           animate={{ opacity: 1, scale: 1, rotate: 0 }}
           transition={{ type: 'spring', stiffness: 110, damping: 14, delay: 0.2 }}
         >
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.img
-              key={active}
-              src={`/mascots/${active}.webp`}
-              alt={`RT.Animation mascot drawn in the ${styles[active].name} style: a character with glasses, a goatee, a cream vest, tie and headphones`}
+          <div className="art-frame px-art relative aspect-square overflow-hidden rounded-full" style={frame}>
+            <img
+              src="/rt-mascot.webp"
+              alt="RT.Animation mascot: an illustrated character with short locks, glasses, a goatee, a black hoodie and gold-trimmed RT. headphones"
               width="800"
               height="800"
-              className="relative aspect-square w-full object-contain drop-shadow-[0_10px_18px_rgb(0_0_0/0.18)]"
-              initial={{ opacity: 0, scale: 0.94, rotate: -4 }}
-              animate={{ opacity: 1, scale: 1, rotate: 0 }}
-              exit={{ opacity: 0, scale: 0.94, rotate: 4 }}
-              transition={{ duration: 0.28 }}
+              className="h-full w-full object-cover"
             />
-          </AnimatePresence>
+          </div>
 
           <motion.div
             className="absolute -bottom-5 -left-5 h-24 w-24 overflow-hidden rounded-full sm:h-28 sm:w-28"
@@ -173,16 +189,11 @@ export default function Home() {
             <img src="/self-sketch.webp" alt="Chibi vector sketch of Rich" width="800" height="800" className="h-full w-full object-contain" />
           </motion.div>
 
-          <span className="chip chip-on absolute -right-2 top-5 rotate-3 !px-3">One character, ten styles</span>
-          <span className="chip absolute left-1/2 top-[-0.9rem] -translate-x-1/2 whitespace-nowrap !px-3" aria-live="polite">
-            Now drawn in {styles[active].name}
-          </span>
+          <a href="#styles" className="chip chip-on absolute -right-2 top-5 rotate-3 !px-3">See him in ten styles</a>
         </motion.div>
       </section>
 
-      <MascotSwitcher />
-
-      <StyleReel />
+      <StyleSection />
       <LatestWork />
     </>
   );
