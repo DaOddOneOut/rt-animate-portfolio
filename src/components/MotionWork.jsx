@@ -1,11 +1,15 @@
 import { motionWork, specWork } from '../data/motion';
+import useHoverPlay from './useHoverPlay';
 
 // 3D & Motion: silent clips that load only when played (preload="none"), each with a poster still.
+// On desktop they also play while hovered (useHoverPlay); touch and reduced-motion visitors use the controls.
 function MotionCard({ item }) {
+  const { ref, handlers } = useHoverPlay({ rewind: false });
   return (
     <li className="card flex flex-col overflow-hidden">
-      <div className="relative aspect-video bg-black">
+      <div className="relative aspect-video bg-black" {...handlers}>
         <video
+          ref={ref}
           className="h-full w-full object-contain"
           src={`/motion/${item.slug}.mp4`}
           poster={`/motion/${item.slug}.webp`}

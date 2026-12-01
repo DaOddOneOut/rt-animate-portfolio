@@ -1,7 +1,8 @@
 // src/components/ProjectMediaCard.jsx
 // The clickable artwork thumbnail: tiny blurred placeholder first, then the card-sized image,
 // and an optional hover preview clip if <slug>.preview.webm|mp4 exists.
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
+import useHoverPlay from './useHoverPlay';
 import { STATUS } from '../data/projects';
 
 export default function ProjectMediaCard({ project, className = '', onClick }) {
@@ -13,20 +14,7 @@ export default function ProjectMediaCard({ project, className = '', onClick }) {
   const altText = badge ? `${title} (${badge.toLowerCase()})` : imageAlt || title;
 
   const [loaded, setLoaded] = useState(false);
-  const [hovered, setHovered] = useState(false);
-  const videoRef = useRef(null);
-
-  useEffect(() => {
-    const v = videoRef.current;
-    if (!v) return;
-    if (hovered) {
-      v.currentTime = 0;
-      v.play().catch(() => {}); // autoplay can be refused; that's fine
-    } else {
-      v.pause();
-      v.currentTime = 0;
-    }
-  }, [hovered]);
+  const { ref: videoRef, active: hovered, enabled: canPreview, handlers } = useHoverPlay();
 
   return (
     <button
@@ -34,10 +22,7 @@ export default function ProjectMediaCard({ project, className = '', onClick }) {
       onClick={onClick}
       aria-label={`Open ${altText}`}
       className={`art-frame px-art group relative block w-full overflow-hidden text-left ${className}`}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      onFocus={() => setHovered(true)}
-      onBlur={() => setHovered(false)}
+      {...handlers}
     >
       {blur && (
         <img
@@ -63,14 +48,14 @@ export default function ProjectMediaCard({ project, className = '', onClick }) {
         <div className="flex h-full w-full items-center justify-center text-sm text-muted">No image yet</div>
       )}
 
-      {preview && (
+      {preview && canPreview && (
         <video
           ref={videoRef}
           className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-300 ${hovered ? 'opacity-100' : 'opacity-0'}`}
           muted
           playsInline
           loop
-          preload="metadata"
+          preload="none"
         >
           <source src={preview} type={preview.endsWith('.webm') ? 'video/webm' : 'video/mp4'} />
         </video>

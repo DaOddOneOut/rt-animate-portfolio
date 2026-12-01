@@ -27,7 +27,7 @@ export default function About() {
 
       <div className="grid items-start gap-10 md:grid-cols-[17rem_1fr]">
         <motion.figure
-          className="card mx-auto w-64 p-3 md:mx-0"
+          className="card mx-auto w-full max-w-64 p-3 md:mx-0"
           initial={{ opacity: 0, rotate: -4, y: 20 }}
           animate={{ opacity: 1, rotate: -2, y: 0 }}
           transition={{ type: 'spring', stiffness: 120, damping: 14 }}

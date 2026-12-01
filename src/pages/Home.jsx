@@ -7,6 +7,7 @@ import { realProjects } from '../data/projects';
 import links from '../data/links';
 import { BRAND } from '../data/site';
 import HeroMascot from '../components/HeroMascot';
+import useHoverPlay from '../components/useHoverPlay';
 
 const container = { hidden: {}, visible: { transition: { staggerChildren: 0.12 } } };
 const item = { hidden: { opacity: 0, y: 18 }, visible: { opacity: 1, y: 0, transition: { duration: 0.55, ease: 'easeOut' } } };
@@ -16,6 +17,33 @@ const frame = {
   boxShadow: 'var(--card-shadow)',
   background: 'rgb(var(--card))',
 };
+
+// Home work card; finished projects with a <slug>.preview clip play it on hover (desktop only).
+function WorkCard({ p }) {
+  const { ref, active, enabled, handlers } = useHoverPlay();
+  return (
+    <Link to={`/projects/${p.slug}`} className="card card-hover block overflow-hidden" aria-label={`${p.title} (case study)`} {...handlers}>
+      <div className="art-frame px-art relative aspect-[16/10] overflow-hidden border-b-[length:var(--border-w)] border-line">
+        <img src={p.thumb || p.image} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" />
+        {p.preview && enabled && (
+          <video
+            ref={ref}
+            className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-300 ${active ? 'opacity-100' : 'opacity-0'}`}
+            src={p.preview}
+            muted
+            playsInline
+            loop
+            preload="none"
+            aria-hidden="true"
+          />
+        )}
+      </div>
+      <div className="p-3">
+        <h3 className="t-h3">{p.title}</h3>
+      </div>
+    </Link>
+  );
+}
 
 // Only finished work is featured on the home page. Concepts stay on the Portfolio page with their labels.
 function LatestWork() {
@@ -42,14 +70,7 @@ function LatestWork() {
       <ul className="grid gap-6 sm:grid-cols-3">
         {picks.map((p) => (
           <li key={p.slug} className="tilt">
-            <Link to="/projects" className="card card-hover block overflow-hidden" aria-label={`${p.title} (view all projects)`}>
-              <div className="art-frame px-art relative aspect-[16/10] overflow-hidden border-b-[length:var(--border-w)] border-line">
-                <img src={p.thumb || p.image} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" />
-              </div>
-              <div className="p-3">
-                <h3 className="t-h3">{p.title}</h3>
-              </div>
-            </Link>
+            <WorkCard p={p} />
           </li>
         ))}
       </ul>

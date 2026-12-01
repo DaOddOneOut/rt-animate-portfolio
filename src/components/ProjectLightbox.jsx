@@ -9,6 +9,7 @@ import { STATUS } from '../data/projects';
 export default function ProjectLightbox({ isOpen, project, onClose, onPrev, onNext, hasPrev, hasNext }) {
   const { styles, active, setMode, busy } = useStyleEngine();
   const closeBtn = useRef(null);
+  const dialogRef = useRef(null);
 
   useEffect(() => {
     if (!isOpen) return undefined;
@@ -24,6 +25,24 @@ export default function ProjectLightbox({ isOpen, project, onClose, onPrev, onNe
       } else if (e.key === 'ArrowRight' && hasNext) {
         e.preventDefault();
         onNext?.();
+      } else if (e.key === 'Tab' && dialogRef.current) {
+        // Keep keyboard focus inside the dialog (Phase 2 accessibility fix, Dec 1, 2026).
+        const items = [...dialogRef.current.querySelectorAll(
+          'a[href], button:not([disabled]), video[controls], [tabindex]:not([tabindex="-1"])'
+        )].filter((el) => el.offsetParent !== null);
+        if (items.length === 0) return;
+        const first = items[0];
+        const last = items[items.length - 1];
+        if (!dialogRef.current.contains(document.activeElement)) {
+          e.preventDefault();
+          first.focus();
+        } else if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
       }
     };
     document.addEventListener('keydown', onKeyDown, true);
@@ -53,6 +72,7 @@ export default function ProjectLightbox({ isOpen, project, onClose, onPrev, onNe
       style={{ zIndex: 2147483000 }}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
+      ref={dialogRef}
       role="dialog"
       aria-modal="true"
       aria-labelledby="lightbox-title"

@@ -306,3 +306,12 @@ html[data-cur='on'] :is(button:disabled, [aria-disabled='true']) { cursor: not-a
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
 }
 @media (max-height: 700px) { .home-section { padding-top: 3rem; padding-bottom: 3rem; } }
+
+/* Very narrow phones (320 to 380 px): keep the brand, style picker, light/dark and menu buttons
+   on one line without pushing the menu button off screen (Phase 2 fix, Dec 1, 2026). */
+@media (max-width: 380px) {
+  header nav { gap: 0.4rem; padding-left: 0.75rem; padding-right: 0.75rem; }
+  header nav > div { gap: 0.3rem; }
+  header nav .btn { padding: 0.35rem 0.45rem !important; }
+  header nav .btn svg { width: 1.05rem; height: 1.05rem; }
+}
