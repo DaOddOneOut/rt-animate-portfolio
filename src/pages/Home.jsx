@@ -40,6 +40,7 @@ function WorkCard({ p }) {
       </div>
       <div className="p-3">
         <h3 className="t-h3">{p.title}</h3>
+        {p.credit && <p className="mt-1 text-xs font-bold uppercase tracking-wide text-muted">{p.credit} · {p.year}</p>}
       </div>
     </Link>
   );
@@ -153,7 +154,7 @@ export default function Home() {
       <section className="home-section mx-auto grid max-w-6xl items-center gap-12 px-4 py-14 md:grid-cols-[1.1fr_0.9fr] md:py-20">
         <motion.div variants={container} initial="hidden" animate="visible">
           <motion.p variants={item} className="chip chip-on mb-5 !px-4 !py-1">
-            Animator · Motion Designer · NYC
+            2D &amp; 3D Motion Designer · NYC
           </motion.p>
 
           <motion.h1 variants={item} className="t-hero">
@@ -161,7 +162,7 @@ export default function Home() {
           </motion.h1>
 
           <motion.p variants={item} className="mt-7 max-w-xl text-xl">
-            Animator. Designer. Creative Thinker. I bring stories to life through motion and visuals.
+            I design and animate for brands, products and church media teams, in 2D and 3D.
           </motion.p>
           <motion.p variants={item} className="mt-3 max-w-xl text-muted">
             This whole site is a demo reel: every page is drawn in a different 2D animation style, and the transitions between them change too.
@@ -196,6 +197,25 @@ export default function Home() {
 
           <a href="#styles" className="chip chip-on absolute -right-2 top-5 rotate-3 !px-3">See him in ten styles</a>
         </motion.div>
+      </section>
+
+      <section aria-labelledby="reel-title" className="mx-auto max-w-6xl px-4 pb-4">
+        <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
+          <h2 id="reel-title" className="t-h1">Showreel</h2>
+          <p className="text-sm text-muted">39 seconds · no sound · 2020 to 2026</p>
+        </div>
+        <div className="card overflow-hidden">
+          <video
+            className="block aspect-video w-full bg-black"
+            src="/reel/rt-animation-reel.mp4"
+            poster="/reel/rt-animation-reel.webp"
+            controls
+            muted
+            playsInline
+            preload="none"
+            aria-label="RT.Animation showreel (silent video)"
+          />
+        </div>
       </section>
 
       <StyleSection />

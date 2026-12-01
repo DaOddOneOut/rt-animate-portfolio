@@ -9,7 +9,7 @@ const links = {
   artstation: '', // e.g. 'https://www.artstation.com/your-name'
   // Resume link removed (Phase 1): the old PDF exposed a personal phone number and email.
   // To bring it back, add a version without personal contact details to public/ and put its path here.
-  resume: '',
+  resume: '/RT-Animation-Resume.pdf', // business-safe resume (no phone, personal email or address), owner-approved Dec 1, 2026
 };
 
 export default links;

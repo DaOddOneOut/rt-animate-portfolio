@@ -1,13 +1,45 @@
-// Tools Rich uses. Only list software he actually works with.
+// Tools Rich uses, grouped for the About page Toolbox. Only software he actually works with.
 // Percent / pip proficiency ratings were removed in Phase 1 because they could not be verified.
-// Removed pending owner confirmation: Cinema 4D (icon 4), Blender (icon 5), Premiere Pro (icon 6),
-// Marvelous Designer (icon 9). Add any of them back here if they are accurate.
-const skills = [
-  { name: 'After Effects', icon: '/icons/skill_icon_1.webp' },
-  { name: 'Illustrator', icon: '/icons/skill_icon_2.webp' },
-  { name: 'Photoshop', icon: '/icons/skill_icon_3.webp' },
-  { name: 'JavaScript', icon: '/icons/skill_icon_7.webp' },
-  { name: 'React.js', icon: '/icons/skill_icon_8.webp' },
+// Expanded Dec 1, 2026 (owner-approved) from his resume and 3D & Motion work. Blender (icon 5) and
+// Toon Boom are left out for now at the owner's request. AI tools stay off the Toolbox: AI labels
+// appear only in the Real Projects section.
+export const skillGroups = [
+  {
+    group: 'Motion & 2D',
+    items: [
+      { name: 'After Effects', icon: '/icons/skill_icon_1.webp' },
+      { name: 'Animate', icon: '/icons/skill_icon_animate.webp' },
+    ],
+  },
+  {
+    group: '3D',
+    items: [
+      { name: 'Cinema 4D', icon: '/icons/skill_icon_4.webp' },
+      { name: 'Marvelous Designer', icon: '/icons/skill_icon_9.webp' },
+    ],
+  },
+  {
+    group: 'Design',
+    items: [
+      { name: 'Illustrator', icon: '/icons/skill_icon_2.webp' },
+      { name: 'Photoshop', icon: '/icons/skill_icon_3.webp' },
+    ],
+  },
+  {
+    group: 'Video & audio',
+    items: [
+      { name: 'Premiere Pro', icon: '/icons/skill_icon_6.webp' },
+      { name: 'Audition', icon: '/icons/skill_icon_audition.webp' },
+    ],
+  },
+  {
+    group: 'Web',
+    items: [
+      { name: 'React', icon: '/icons/skill_icon_8.webp' },
+      { name: 'JavaScript', icon: '/icons/skill_icon_7.webp' },
+    ],
+  },
 ];
 
+const skills = skillGroups.flatMap((g) => g.items);
 export default skills;

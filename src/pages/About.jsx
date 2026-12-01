@@ -1,7 +1,7 @@
 // src/pages/About.jsx
 import { Helmet } from 'react-helmet';
 import { motion } from 'framer-motion';
-import skills from '../data/skills';
+import { skillGroups } from '../data/skills';
 import links from '../data/links';
 import { BRAND } from '../data/site';
 
@@ -51,20 +51,28 @@ export default function About() {
       </div>
 
       <h2 className="t-h2 mb-6 mt-16">Toolbox</h2>
-      <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {skills.map((skill, i) => (
-          <motion.li
-            key={skill.name}
-            className="card flex items-center gap-4 p-4"
+      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {skillGroups.map((g, gi) => (
+          <motion.section
+            key={g.group}
+            aria-label={g.group}
+            className="card p-4"
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.15 + i * 0.05, duration: 0.4 }}
+            transition={{ delay: 0.15 + gi * 0.06, duration: 0.4 }}
           >
-            <img src={skill.icon} alt="" width="40" height="40" loading="lazy" className="h-10 w-10 shrink-0 object-contain" />
-            <p className="min-w-0 flex-1 truncate font-bold">{skill.name}</p>
-          </motion.li>
+            <h3 className="t-h3 mb-3">{g.group}</h3>
+            <ul className="space-y-3">
+              {g.items.map((skill) => (
+                <li key={skill.name} className="flex items-center gap-3">
+                  <img src={skill.icon} alt="" width="40" height="40" loading="lazy" className="h-10 w-10 shrink-0 object-contain" />
+                  <p className="min-w-0 flex-1 font-bold">{skill.name}</p>
+                </li>
+              ))}
+            </ul>
+          </motion.section>
         ))}
-      </ul>
+      </div>
 
       <h2 className="t-h2 mb-6 mt-16">How I work</h2>
       <ol className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">

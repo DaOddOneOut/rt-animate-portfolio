@@ -29,6 +29,11 @@ function ProjectCard({ project, index, onOpen }) {
         <div className="flex flex-1 flex-col p-4">
           {!isFinished && <p className="mb-2 text-xs font-bold uppercase tracking-wide text-accent-ink">{STATUS[project.status].label}</p>}
           <h3 className="t-h3 mb-1">{project.title}</h3>
+          {project.credit && (
+            <p className="mb-2 text-xs font-bold uppercase tracking-wide text-muted">
+              {project.credit}{project.year ? ` \u00b7 ${project.year}` : ''}
+            </p>
+          )}
           <p className="mb-3 line-clamp-3 text-sm text-muted">{project.summary}</p>
           {project.visualNote && <p className="mb-3 text-xs italic text-muted">{project.visualNote}</p>}
           {project.caseStudy && (

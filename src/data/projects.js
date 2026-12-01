@@ -44,6 +44,8 @@ const featured = [
     status: 'real',
     published: true,
     summary: 'The visual identity for RT.Animation: the RT. mark, a recurring mascot, a navy, ivory and gold palette, and the banners and icons used across social channels and email.',
+    credit: 'Brand concept & creative direction', // short role for the project card (Dec 1, 2026), from the approved role
+    year: 2026,
     role: "Brand concept, creative direction, direction of AI-assisted artwork, visual refinement, Adobe Illustrator assembly and rollout across RT.Animation's digital channels.", // owner-approved Nov 26, 2026
     tools: ['Adobe Illustrator', 'AI image tools'], // Illustrator verified from RT_Banner.ai; specific AI tools not documented
     aiAssisted: true,
@@ -158,6 +160,8 @@ const featured = [
     status: 'real',
     published: true,
     summary: 'A ready-to-use set of countdowns, motion backgrounds, title screens and lower thirds for Christmas church services. On sale on Etsy and Gumroad.',
+    credit: 'Product concept & creative direction', // short role for the project card (Dec 1, 2026), from the approved role
+    year: 2026,
     role: 'Product concept, creative direction, branding, production review, compatibility testing, promotional screen recording and digital storefront management.', // owner-approved
     tools: ['ChatGPT', 'Claude'], // production tools
     testedWith: ['ProPresenter 22', 'Canva'], // compatibility testing tools
@@ -219,6 +223,8 @@ const featured = [
     status: 'real',
     published: true,
     summary: 'An After Effects script that turns any background into finished countdown comps in one click. On sale on Gumroad.',
+    credit: 'Product & interface design', // short role for the project card (Dec 1, 2026), from the approved role
+    year: 2026,
     role: 'Product concept, feature and interface design, testing, packaging and Gumroad release. Script code developed with Claude.',
     tools: ['After Effects', 'Claude'],
     testedWith: ['After Effects 2023 (23.3), Windows', 'ProPresenter 22'],
