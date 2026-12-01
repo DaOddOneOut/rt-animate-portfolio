@@ -6,6 +6,7 @@ import { useStyleEngine } from '../theme/StyleContext';
 import { realProjects } from '../data/projects';
 import links from '../data/links';
 import { BRAND } from '../data/site';
+import HeroMascot from '../components/HeroMascot';
 
 const container = { hidden: {}, visible: { transition: { staggerChildren: 0.12 } } };
 const item = { hidden: { opacity: 0, y: 18 }, visible: { opacity: 1, y: 0, transition: { duration: 0.55, ease: 'easeOut' } } };
@@ -170,24 +171,7 @@ export default function Home() {
           animate={{ opacity: 1, scale: 1, rotate: 0 }}
           transition={{ type: 'spring', stiffness: 110, damping: 14, delay: 0.2 }}
         >
-          <div className="art-frame px-art relative aspect-square overflow-hidden rounded-full" style={frame}>
-            <img
-              src="/rt-mascot.webp"
-              alt="RT.Animation mascot: an illustrated character with short locks, glasses, a goatee, a black hoodie and gold-trimmed RT. headphones"
-              width="800"
-              height="800"
-              className="h-full w-full object-cover"
-            />
-          </div>
-
-          <motion.div
-            className="absolute -bottom-5 -left-5 h-24 w-24 overflow-hidden rounded-full sm:h-28 sm:w-28"
-            style={frame}
-            animate={{ y: [0, -8, 0] }}
-            transition={{ repeat: Infinity, duration: 4, ease: 'easeInOut' }}
-          >
-            <img src="/self-sketch.webp" alt="Chibi vector sketch of Rich" width="800" height="800" className="h-full w-full object-contain" />
-          </motion.div>
+          <HeroMascot frame={frame} />
 
           <a href="#styles" className="chip chip-on absolute -right-2 top-5 rotate-3 !px-3">See him in ten styles</a>
         </motion.div>
