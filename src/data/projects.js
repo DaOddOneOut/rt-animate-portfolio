@@ -212,14 +212,14 @@ const featured = [
   },
   // Countdown Builder: released on Gumroad (first published Nov 26, 2026, $12). Feature list from the
   // owner's Gumroad listing; screenshots supplied by the owner (Dec 1, 2026). Role wording is Claude's
-  // draft, sent to the owner Dec 1; owner replied with media and no corrections.
+  // rewording, which the owner invited on Dec 1, 2026.
   {
     slug: 'countdown-builder',
     title: 'Countdown Builder for After Effects',
     status: 'real',
     published: true,
     summary: 'An After Effects script that turns any background into finished countdown comps in one click. On sale on Gumroad.',
-    role: 'Product concept, script design and testing, built with help from Claude.',
+    role: 'Product concept, feature and interface design, testing, packaging and Gumroad release. Script code developed with Claude.',
     tools: ['After Effects', 'Claude'],
     testedWith: ['After Effects 2023 (23.3), Windows', 'ProPresenter 22'],
     aiAssisted: true,
@@ -263,7 +263,7 @@ const featured = [
           id: 'role',
           title: 'My role and tools',
           role: true,
-          text: ['I came up with the product, decided what it should do and how the panel works, tested it in After Effects and packaged it with a 2-page quick-start guide. The script code was written with help from Claude.'],
+          text: ['I came up with the product, decided what it does and how the panel works, tested it in After Effects, packaged it with a 2-page quick-start guide and released it on Gumroad. The script code was developed with Claude.'],
         },
         {
           id: 'testing',
