@@ -83,12 +83,12 @@ const featured = [
           title: 'Mascot',
           text: [
             'The primary RT.Animation mascot is a character with short locks, glasses and a goatee, wearing a black hoodie, a blue shirt and gold-trimmed headphones that carry the RT. mark. He appears on the banners alongside the logo and on the home page.',
-            'An earlier version of the character, in a cream vest and tie, is redrawn in ten animation styles for the style picker on the home page.',
+            'The same character is redrawn in ten animation styles for the style picker on the home page. An earlier version, in a cream vest and tie, is kept as an archived variation.',
           ],
           note: 'AI-assisted character design under owner creative direction.',
           figures: [
             { file: 'mascot', caption: 'Primary RT.Animation mascot, shown on midnight navy.' },
-            { file: 'archived-variation', caption: 'Style-picker character: the earlier vest version of the mascot, shown in its original style.', badge: 'Style picker', small: true },
+            { file: 'archived-variation', caption: 'Archived character variation: the earlier vest version of the mascot, no longer in primary use.', badge: 'Archived', small: true },
           ],
         },
         {
@@ -134,7 +134,8 @@ const featured = [
             'Primary mascot (transparent PNG, 1122 × 1402): in use on the banners and the home page.',
             'Facebook banner (PNG export, 2172 × 724), with Illustrator masters RT_Banner.ai and RT_Banner_Master_v2.ai (Illustrator 27.4): in use.',
             'Outlined vector of the RT. mark (RT_Logo_Outlined.svg, 950.87 × 485.9): received; single-color source for future exports.',
-            'Earlier mascot version (vest and tie): used in ten styles for the home-page style picker.',
+            'Primary mascot in ten animation styles (transparent PNGs, 1254 × 1254): in use in the home-page style picker.',
+            'Earlier mascot version (vest and tie): archived character variation.',
             'YouTube banner (1672 × 941): concept; final export and crop to be confirmed.',
           ],
         },
@@ -209,16 +210,82 @@ const featured = [
       ],
     },
   },
+  // Countdown Builder: released on Gumroad (first published Nov 26, 2026, $12). Feature list from the
+  // owner's Gumroad listing; screenshots supplied by the owner (Dec 1, 2026). Role wording is Claude's
+  // draft, sent to the owner Dec 1; owner replied with media and no corrections.
   {
     slug: 'countdown-builder',
-    title: 'Countdown Builder',
-    status: 'in-development',
-    published: false,
-    summary: 'An After Effects script that builds countdown timers from a few settings.',
-    role: 'OWNER TO CONFIRM',
-    tools: ['After Effects'], // OWNER TO CONFIRM
+    title: 'Countdown Builder for After Effects',
+    status: 'real',
+    published: true,
+    summary: 'An After Effects script that turns any background into finished countdown comps in one click. On sale on Gumroad.',
+    role: 'Product concept, script design and testing, built with help from Claude.',
+    tools: ['After Effects', 'Claude'],
+    testedWith: ['After Effects 2023 (23.3), Windows', 'ProPresenter 22'],
     aiAssisted: true,
-    visual: 'work-in-progress',
+    visual: 'final',
+    imageAlt: 'Countdown Builder cover: a gold 00:24 countdown on a starry navy background next to the script panel',
+    caseStudy: {
+      cover: {
+        caption: 'Product cover from the Gumroad listing: a countdown built by the script, with the Countdown Builder panel.',
+      },
+      blocks: [
+        {
+          id: 'overview',
+          title: 'Project overview',
+          text: [
+            'Countdown Builder is an After Effects script for church media teams and editors. Pick a background (a looping video, a still or a comp), tick the lengths you need and click Build. It makes a finished comp for each length, with the timer already animated, and adds them to the Render Queue.',
+            'Released on Gumroad in November 2026. It pairs with the Christmas Church Media Pack, whose looping backgrounds it was made for.',
+          ],
+        },
+        {
+          id: 'features',
+          title: 'What it does',
+          list: [
+            'Any length: 1, 3, 5 or 10 minutes, or type your own (7, 2:30, 30s).',
+            'Optional label above the timer, such as “Service begins in”.',
+            'White or gold timer, any size, centered or in a lower or corner position.',
+            'Uses any installed font: select a text layer and click once to copy its font.',
+            'Loops short backgrounds so they fill the whole countdown.',
+            'Holds on 0:00 at the end, so the screen never jumps back.',
+            'Everything it builds is one undo (Ctrl+Z).',
+          ],
+        },
+        {
+          id: 'in-use',
+          title: 'In After Effects',
+          figures: [
+            { file: 'ae-screenshot', caption: 'Countdown Builder 1.1 docked in After Effects 2023: a 2:30 countdown built over the Star Light loop, with the 1, 3 and 2:30 comps it made in the Project panel.', wide: true },
+            { file: 'panel', caption: 'The script panel: durations, timer position, format, color, size, hold time, label, font, looping and Render Queue options.', small: true },
+          ],
+        },
+        {
+          id: 'role',
+          title: 'My role and tools',
+          role: true,
+          text: ['I came up with the product, decided what it should do and how the panel works, tested it in After Effects and packaged it with a 2-page quick-start guide. The script code was written with help from Claude.'],
+        },
+        {
+          id: 'testing',
+          title: 'Software and testing',
+          list: [
+            'Tested in After Effects 2023 (23.3) on Windows.',
+            'Countdowns it renders play in ProPresenter 22.',
+            'Not yet tested on Mac.',
+          ],
+        },
+        {
+          id: 'included',
+          title: 'What’s included',
+          list: [
+            'CountdownBuilder_v1.1.jsx: the After Effects script, which runs as a window or a dockable panel.',
+            '2-page quick-start guide (PDF).',
+          ],
+        },
+      ],
+      linksTitle: 'Get the script',
+      links: [{ label: 'Buy on Gumroad ($12)', href: 'https://animatrix186.gumroad.com/l/countdown-builder' }],
+    },
   },
   {
     slug: 'raf-and-tre',

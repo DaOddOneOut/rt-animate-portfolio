@@ -56,8 +56,8 @@ function LatestWork() {
   );
 }
 
-// One section for the style engine: ten versions of the mascot (the earlier vest character, kept as
-// the style-picker character), one per animation style. Clicking one re-skins the whole site; the
+// One section for the style engine: the hoodie mascot redrawn in ten animation styles (owner-supplied
+// Dec 1, 2026; replaces the earlier vest-character set), one per animation style. Clicking one re-skins the whole site; the
 // choice is saved (localStorage, via the style engine) and carries to every page. Replaces the older
 // "Ten ways to draw one story" reel, which offered the same choice twice.
 function StyleSection() {
@@ -103,7 +103,7 @@ function StyleSection() {
       </ul>
 
       <div className="card mt-8 grid items-center gap-5 p-5 sm:grid-cols-[9rem_1fr]" aria-live="polite">
-        <img src={`/mascots/${active}.webp`} alt={`The style-picker character drawn in the ${s.name} style`} width="800" height="800" className="mx-auto aspect-square w-36" />
+        <img src={`/mascots/${active}.webp`} alt={`The RT.Animation mascot drawn in the ${s.name} style`} width="800" height="800" className="mx-auto aspect-square w-36" />
         <div>
           <p className="text-sm text-muted">{mode === 'auto' ? 'This page is drawn in' : mode === 'shuffle' ? 'Shuffled to' : 'Showing'}</p>
           <h3 className="t-h2">{s.name}</h3>
