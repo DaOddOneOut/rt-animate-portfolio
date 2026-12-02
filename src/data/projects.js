@@ -76,7 +76,7 @@ const featured = [
           title: 'The official RT. mark',
           text: ['The official logo is the geometric ivory RT. mark with a gold dot, shown on midnight navy. The dot also closes the RT.Animation wordmark.'],
           figures: [
-            { file: 'logo-mark', caption: 'Official RT. mark: ivory letters with the gold dot, on midnight navy.', wide: true },
+            { file: 'logo-mark', caption: 'Official RT. mark, rendered from the cleaned outlined vector master: ivory letters with a cut-out R counter and the gold dot, on midnight navy.', wide: true },
             { file: 'email-logo', caption: 'Square email logo (240 × 240) used with social@rtanimate.com.', small: true },
           ],
         },
@@ -116,6 +116,7 @@ const featured = [
           id: 'social',
           title: 'Social media applications',
           figures: [
+            { file: 'studio-banner', caption: 'RT.Animation creative studio banner (2172 × 724), exported from the Illustrator banner master.', wide: true },
             { file: 'profile-icon', caption: 'Circular gold-rimmed profile icon, in use on RT.Animation social profiles.', small: true },
             { file: 'youtube-concept', caption: 'YouTube banner concept (AI-generated). Final export and crop not yet confirmed, so it is shown here as a concept.', badge: 'Concept', wide: true },
           ],
@@ -135,7 +136,8 @@ const featured = [
             'Circular gold-rimmed profile icon (1254 × 1254): in use on social profiles.',
             'Primary mascot (transparent PNG, 1122 × 1402): in use on the banners and the home page.',
             'Facebook banner (PNG export, 2172 × 724), with Illustrator masters RT_Banner.ai and RT_Banner_Master_v2.ai (Illustrator 27.4): in use.',
-            'Outlined vector of the RT. mark (RT_Logo_Outlined.svg, 950.87 × 485.9): received; single-color source for future exports.',
+            'Outlined vector master of the RT. mark (RT-logo-outlined.svg): cleaned Dec 2, 2026, with ivory letters, a cut-out R counter and the gold period; in use for the site icon and the logo above.',
+            'Creative studio banner (PNG export, 2172 × 724), from the Illustrator banner master: received Dec 2, 2026.',
             'Primary mascot in ten animation styles (transparent PNGs, 1254 × 1254): in use in the home-page style picker.',
             'Earlier mascot version (vest and tie): archived character variation.',
             'YouTube banner (1672 × 941): concept; final export and crop to be confirmed.',
@@ -293,16 +295,77 @@ const featured = [
       links: [{ label: 'Buy on Gumroad ($12)', href: 'https://animatrix186.gumroad.com/l/countdown-builder' }],
     },
   },
+  // Raf & Tre: owner-supplied details and promotional artwork (Dec 2, 2026). In development
+  // (pre-production), so it sits with the concepts and carries the In development badge. The tools
+  // are the owner's planned production workflow, not software already used to animate it. The AI
+  // disclosure is the owner's own wording, supplied for this project.
   {
     slug: 'raf-and-tre',
-    title: 'Raf & Tre',
+    title: 'Raf & Tre: The Comical Adventures',
     status: 'in-development',
-    published: false,
-    summary: 'An original animated project in development.',
-    role: 'OWNER TO CONFIRM',
-    tools: [], // OWNER TO CONFIRM
-    aiAssisted: false, // OWNER TO CONFIRM
-    visual: 'work-in-progress',
+    published: true,
+    summary: 'An original 2D comedy-adventure following two contrasting characters as they explore mysterious worlds and run into unexpected challenges.',
+    role: 'Creator, character designer, visual development artist and storyboard artist.',
+    credit: 'Creator & character designer',
+    year: 2026,
+    tools: [],
+    aiAssisted: false,
+    visual: 'final',
+    visualNote: 'Promotional character artwork. The series itself is in pre-production.',
+    imageAlt: 'Raf and Tre promotional artwork: two skull-headed cartoon characters in hoodies on a rocky coast at sunset, one blue and one red',
+    caseStudy: {
+      cover: {
+        caption: 'Promotional artwork for Raf (blue) and Tre (red).',
+      },
+      blocks: [
+        {
+          id: 'overview',
+          title: 'Project overview',
+          text: [
+            'Raf & Tre: The Comical Adventures is an original 2D animated comedy-adventure. It follows two contrasting characters as they explore mysterious worlds and run into unexpected challenges.',
+            'The project pairs expressive character designs and bold colors with detached-limb construction, which keeps animation simpler while giving the series a distinctive look.',
+          ],
+        },
+        {
+          id: 'status',
+          title: 'Status',
+          list: [
+            'In development: pre-production (2026).',
+            'Current work: visual development, character refinement, style exploration and script development.',
+            'Final vector assets, character rigs and animation are still in development.',
+          ],
+        },
+        {
+          id: 'characters',
+          title: 'Meet Raf and Tre',
+          figures: [
+            { file: 'raf', caption: 'Raf: promotional artwork (blue).' },
+            { file: 'tre', caption: 'Tre: promotional artwork (red).' },
+          ],
+        },
+        {
+          id: 'role',
+          title: 'My role',
+          role: true,
+          text: ['Art style: minimalist, modern cartoon, stylized vector art.'],
+        },
+        {
+          id: 'workflow',
+          title: 'Planned production workflow',
+          list: [
+            'Adobe Illustrator and Photoshop for vector assets and backgrounds.',
+            'Adobe Animate and After Effects for character animation and compositing.',
+            'Premiere Pro for editing.',
+            'This is the planned pipeline for production; the animation has not been produced yet.',
+          ],
+        },
+        {
+          id: 'ai',
+          title: 'AI disclosure',
+          note: 'The original characters and storyboards were independently developed, with generative AI used to explore and refine their visual presentation. Final vector assets, character rigs and animation are still in development.',
+        },
+      ],
+    },
   },
 ];
 

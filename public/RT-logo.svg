@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="160 345 890 470" role="img" aria-labelledby="title">
+  <title id="title">RT. Animation monogram</title>
+  <g id="RT-lettering" fill="#FFF4DA">
+    <path id="R" fill-rule="evenodd" d="M299 369H500C584 369 633 414 633 484C633 567 585 625 509 647L595 789H461L386 653H338L301 789H183L299 369ZM387 466L360 563H448C486 563 514 538 514 504C514 478 493 466 456 466H387Z"/>
+    <path id="T" d="M658 371H1030L1003 471H877L792 789H671L754 471H635Z"/>
+  </g>
+  <path id="gold-period" fill="#F5AB00" d="M1022 715A80 78 0 1 1 862 715A80 78 0 1 1 1022 715Z"/>
+</svg>
