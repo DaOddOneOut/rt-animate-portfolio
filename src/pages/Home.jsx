@@ -8,6 +8,7 @@ import links from '../data/links';
 import { BRAND } from '../data/site';
 import HeroMascot from '../components/HeroMascot';
 import useHoverPlay from '../components/useHoverPlay';
+import { mascotImg } from '../data/assets';
 
 const container = { hidden: {}, visible: { transition: { staggerChildren: 0.12 } } };
 const item = { hidden: { opacity: 0, y: 18 }, visible: { opacity: 1, y: 0, transition: { duration: 0.55, ease: 'easeOut' } } };
@@ -117,7 +118,7 @@ function StyleSection() {
                 title={styles[id].name}
                 className={`group flex w-full flex-col items-center gap-1 overflow-hidden rounded-[var(--tile-radius)] px-0.5 pb-1.5 pt-1 sm:px-1 transition ${on ? 'bg-accent/15 ring-2 ring-accent' : 'hover:bg-accent/10'}`}
               >
-                <img src={`/mascots/${id}.thumb.webp`} alt="" width="160" height="160" loading="lazy" className="aspect-square w-full transition-transform group-hover:scale-105" />
+                <img src={mascotImg(id, 'thumb')} alt="" width="160" height="160" loading="lazy" className="aspect-square w-full transition-transform group-hover:scale-105" />
                 <span className="w-full text-center font-sans text-[10.5px] normal-case leading-tight tracking-normal sm:text-[11px]" style={{ fontFamily: "system-ui, -apple-system, 'Segoe UI', sans-serif" }}>{styles[id].name}</span>
               </button>
             </li>
@@ -126,7 +127,7 @@ function StyleSection() {
       </ul>
 
       <div className="card mt-8 grid items-center gap-5 p-5 sm:grid-cols-[9rem_1fr]" aria-live="polite">
-        <img src={`/mascots/${active}.webp`} alt={`The RT.Animation mascot drawn in the ${s.name} style`} width="800" height="800" className="mx-auto aspect-square w-36" />
+        <img src={mascotImg(active)} alt={`The RT.Animation mascot drawn in the ${s.name} style`} width="800" height="800" className="mx-auto aspect-square w-36" />
         <div>
           <p className="text-sm text-muted">{mode === 'auto' ? 'This page is drawn in' : mode === 'shuffle' ? 'Shuffled to' : 'Showing'}</p>
           <h3 className="t-h2">{s.name}</h3>

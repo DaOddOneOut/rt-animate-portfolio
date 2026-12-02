@@ -10,6 +10,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { useStyleEngine } from '../theme/StyleContext';
+import { mascotImg } from '../data/assets';
 
 const MAIN = {
   src: '/rt-mascot.webp',
@@ -17,7 +18,7 @@ const MAIN = {
 };
 const CYCLE_MS = 2600;
 
-const styleImg = (id, size = 'full') => `/mascots/${id}${size === 'thumb' ? '.thumb' : ''}.webp`;
+const styleImg = mascotImg;
 
 // Reveal shapes per style; everything else gets the circular reveal.
 function revealFor(id) {

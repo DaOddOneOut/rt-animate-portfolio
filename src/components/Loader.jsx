@@ -5,6 +5,7 @@
 // prefers-reduced-motion: the finished mascot simply fades in.
 import { motion, useReducedMotion } from 'framer-motion';
 import { useStyleEngine } from '../theme/StyleContext';
+import { mascotImg } from '../data/assets';
 
 const ring = {
   border: 'var(--border-w) solid rgb(var(--line))',
@@ -30,7 +31,7 @@ export default function Loader() {
       <div className="relative mb-6 h-40 w-40 overflow-hidden rounded-full sm:h-48 sm:w-48" style={ring}>
         {!reduce && (
           <motion.img
-            src="/mascots/whiteboard.webp"
+            src={mascotImg('whiteboard')}
             alt=""
             className="absolute inset-0 h-full w-full object-contain"
             initial={{ clipPath: 'inset(0 100% 0 0)' }}
@@ -39,7 +40,7 @@ export default function Loader() {
           />
         )}
         <motion.img
-          src={`/mascots/${finalId}.webp`}
+          src={mascotImg(finalId)}
           alt=""
           className="absolute inset-0 h-full w-full object-contain"
           initial={reduce ? { opacity: 0 } : { clipPath: 'circle(0% at 50% 45%)' }}
