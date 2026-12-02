@@ -21,6 +21,7 @@ import NotFound from './pages/NotFound';
 import CaseStudy from './pages/CaseStudy';
 
 import addInkRipple from './effects/ink-ripple';
+import { applyMeta } from './data/seo';
 import './index.css';
 
 const PAGE_LABELS = { '/': 'Home', '/about': 'About', '/projects': 'Projects', '/contact': 'Contact' };
@@ -62,6 +63,9 @@ function Shell() {
   }, []);
 
   useEffect(() => addInkRipple(), []);
+
+  // canonical address (rtanimate.com) for the page on screen; titles stay with each page
+  useEffect(() => applyMeta(shown.pathname), [shown.pathname]);
 
   // route changed: cover the screen in the destination style, swap the page, uncover
   useEffect(() => {

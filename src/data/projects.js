@@ -46,9 +46,9 @@ const featured = [
     summary: 'The visual identity for RT.Animation: the RT. mark, a recurring mascot, a navy, ivory and gold palette, and the banners and icons used across social channels and email.',
     credit: 'Brand concept & creative direction', // short role for the project card (Dec 1, 2026), from the approved role
     year: 2026,
-    role: "Brand concept, creative direction, direction of AI-assisted artwork, visual refinement, Adobe Illustrator assembly and rollout across RT.Animation's digital channels.", // owner-approved Nov 26, 2026
+    role: "Brand concept, creative direction, visual refinement, Adobe Illustrator assembly and rollout across RT.Animation's digital channels.", // owner-approved Nov 26, 2026; AI wording removed at the owner's request (Dec 2, 2026)
     tools: ['Adobe Illustrator', 'AI image tools'], // Illustrator verified from RT_Banner.ai; specific AI tools not documented
-    aiAssisted: true,
+    aiAssisted: false, // AI labels hidden for now at the owner's request (Dec 2, 2026); tools stay listed
     visual: 'final',
     imageAlt: 'RT.Animation Facebook banner with the wordmark, tagline, mascot and RT. mark',
     caseStudy: {
@@ -87,7 +87,6 @@ const featured = [
             'The primary RT.Animation mascot is a character with short locks, glasses and a goatee, wearing a black hoodie, a blue shirt and gold-trimmed headphones that carry the RT. mark. He appears on the banners alongside the logo and on the home page.',
             'The same character is redrawn in ten animation styles for the style picker on the home page. An earlier version, in a cream vest and tie, is kept as an archived variation.',
           ],
-          note: 'AI-assisted character design under owner creative direction.',
           figures: [
             { file: 'mascot', caption: 'Primary RT.Animation mascot, shown on midnight navy.' },
             { file: 'archived-variation', caption: 'Archived character variation: the earlier vest version of the mascot, no longer in primary use.', badge: 'Archived', small: true },
@@ -118,14 +117,14 @@ const featured = [
           figures: [
             { file: 'studio-banner', caption: 'RT.Animation creative studio banner (2172 × 724), exported from the Illustrator banner master.', wide: true },
             { file: 'profile-icon', caption: 'Circular gold-rimmed profile icon, in use on RT.Animation social profiles.', small: true },
-            { file: 'youtube-concept', caption: 'YouTube banner concept (AI-generated). Final export and crop not yet confirmed, so it is shown here as a concept.', badge: 'Concept', wide: true },
+            { file: 'youtube-concept', caption: 'YouTube banner concept. Final export and crop not yet confirmed, so it is shown here as a concept.', badge: 'Concept', wide: true },
           ],
         },
         {
           id: 'role',
           title: 'My role and tools',
           role: true,
-          text: ['Adobe Illustrator 27.4 (Windows) is verified as the design tool for the Facebook banner master file. AI image tools were used for parts of the artwork; I directed the work and assembled the final pieces.'],
+          text: ['Adobe Illustrator 27.4 (Windows) is verified as the design tool for the Facebook banner master file. I directed the artwork and assembled the final pieces.'],
         },
         {
           id: 'assets',
@@ -144,7 +143,6 @@ const featured = [
           ],
         },
       ],
-      aiDisclosure: 'Parts of this identity, including the mascot and the YouTube banner concept, were made with AI image tools under my creative direction. I assembled the Facebook banner in Adobe Illustrator.', // owner-approved Nov 26, 2026
       linksTitle: 'Find RT.Animation',
       links: [
         { label: 'Visit RT.Animation on YouTube', href: 'https://www.youtube.com/@rtanimateofficial' },
@@ -167,7 +165,7 @@ const featured = [
     role: 'Product concept, creative direction, branding, production review, compatibility testing, promotional screen recording and digital storefront management.', // owner-approved
     tools: ['ChatGPT', 'Claude'], // production tools
     testedWith: ['ProPresenter 22', 'Canva'], // compatibility testing tools
-    aiAssisted: true,
+    aiAssisted: false, // AI labels hidden for now at the owner's request (Dec 2, 2026); tools stay listed
     visual: 'final',
     imageAlt: 'Display mockup of the Christmas Church Media Pack countdown on a church screen and a phone',
     visualNote: 'Cover image is a display mockup; the screen designs are from the pack.',
@@ -192,8 +190,6 @@ const featured = [
       objective:
         'Provide church media teams and volunteers with a consistent collection of Christmas service graphics that are easy to integrate into presentation software.',
       role: 'Product concept, creative direction, branding, production review, compatibility testing, promotional screen recording and digital storefront management.',
-      aiDisclosure:
-        'Artwork and production scripts were generated with ChatGPT under my creative direction. Claude assisted with technical review, quality control and corrections.',
       testing: [
         'Tested in ProPresenter 22 on Windows (November 2026).',
         'Tested in Canva (November 23, 2026): all test files uploaded, including the SVG; in Present mode the 1-minute countdown stopped and held on 00:00; the Star Light loop ran past its 24-second point with no visible jump; the PNG and SVG lower thirds displayed correctly.',
@@ -230,7 +226,7 @@ const featured = [
     role: 'Product concept, feature and interface design, testing, packaging and Gumroad release. Script code developed with Claude.',
     tools: ['After Effects', 'Claude'],
     testedWith: ['After Effects 2023 (23.3), Windows', 'ProPresenter 22'],
-    aiAssisted: true,
+    aiAssisted: false, // AI labels hidden for now at the owner's request (Dec 2, 2026); tools stay listed
     visual: 'final',
     imageAlt: 'Countdown Builder cover: a gold 00:24 countdown on a starry navy background next to the script panel',
     caseStudy: {
@@ -297,8 +293,8 @@ const featured = [
   },
   // Raf & Tre: owner-supplied details and promotional artwork (Dec 2, 2026). In development
   // (pre-production), so it sits with the concepts and carries the In development badge. The tools
-  // are the owner's planned production workflow, not software already used to animate it. The AI
-  // disclosure is the owner's own wording, supplied for this project.
+  // are the owner's planned production workflow, not software already used to animate it. The owner's
+  // AI disclosure is hidden for now at the owner's request (Dec 2, 2026).
   {
     slug: 'raf-and-tre',
     title: 'Raf & Tre: The Comical Adventures',
@@ -358,11 +354,6 @@ const featured = [
             'Premiere Pro for editing.',
             'This is the planned pipeline for production; the animation has not been produced yet.',
           ],
-        },
-        {
-          id: 'ai',
-          title: 'AI disclosure',
-          note: 'The original characters and storyboards were independently developed, with generative AI used to explore and refine their visual presentation. Final vector assets, character rigs and animation are still in development.',
         },
       ],
     },
