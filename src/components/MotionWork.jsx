@@ -1,13 +1,16 @@
 import { motionWork, specWork } from '../data/motion';
 import useHoverPlay from './useHoverPlay';
 import { ViewableImage } from './ImageViewer';
+import Rise from './Rise';
 
 // 3D & Motion: silent clips that load only when played (preload="none"), each with a poster still.
 // On desktop they also play while hovered (useHoverPlay); touch and reduced-motion visitors use the controls.
-function MotionCard({ item }) {
+function MotionCard({ item, index }) {
   const { ref, handlers } = useHoverPlay({ rewind: false });
   return (
-    <li className="card flex flex-col overflow-hidden">
+    <li>
+      <Rise index={index}>
+      <div className="card card-hover flex h-full flex-col overflow-hidden">
       <div className="relative aspect-video bg-black" {...handlers}>
         <video controlsList="nodownload"
           ref={ref}
@@ -43,6 +46,8 @@ function MotionCard({ item }) {
           </ViewableImage>
         )}
       </div>
+      </div>
+      </Rise>
     </li>
   );
 }
@@ -50,8 +55,8 @@ function MotionCard({ item }) {
 function Grid({ items }) {
   return (
     <ul className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-      {items.map((it) => (
-        <MotionCard key={it.slug} item={it} />
+      {items.map((it, i) => (
+        <MotionCard key={it.slug} item={it} index={i} />
       ))}
     </ul>
   );

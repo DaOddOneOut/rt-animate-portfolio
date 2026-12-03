@@ -77,7 +77,8 @@ export default function HeroMascot({ frame }) {
     return () => document.removeEventListener('pointerdown', close);
   }, [revealed, noHover]);
 
-  const styleName = styles[active]?.name || '';
+  // Interface themes (Glass UI) show a drawn style's mascot, so name the drawing actually shown.
+  const styleName = styles[styles[active]?.mascot || active]?.name || '';
   const cycleId = order[idx] || active;
   const big = swapped
     ? { src: styleImg(active), alt: `RT.Animation mascot drawn in the ${styleName} style`, key: `style-${active}`, contain: true }

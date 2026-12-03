@@ -155,6 +155,16 @@ const Abstract = () => (
   </div>
 );
 
+// Glass UI: soft colored light drifting behind frosted panels.
+const Glass = () => (
+  <div className="bd bd-glass">
+    <div className="blob g1" />
+    <div className="blob g2" />
+    <div className="blob g3" />
+    <div className="sheen" />
+  </div>
+);
+
 export default function StyleBackdrop() {
   const { active, dark } = useStyleEngine();
   const art = {
@@ -168,6 +178,7 @@ export default function StyleBackdrop() {
     flat: <Flat />,
     chibi: <Chibi />,
     abstract: <Abstract />,
+    glass: <Glass />,
   }[active];
 
   return (

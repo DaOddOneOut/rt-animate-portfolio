@@ -75,6 +75,13 @@ const DESIGNS = {
   }),
 };
 
+// Glass UI (Dec 3, 2026): frosted arrow and a soft ring
+DESIGNS.glass = (p) => ({
+  def: svg(`<path d="M4 3 L4 25 L10 19.5 L14 28.5 L18 26.8 L14 18 L22 18 Z" fill="${p.card}" fill-opacity=".85" stroke="${p.accent}" stroke-width="2" stroke-linejoin="round"/>`),
+  ptr: svg(`<circle cx="16" cy="16" r="11" fill="${p.accent}" fill-opacity=".18" stroke="${p.accent}" stroke-width="2"/><circle cx="16" cy="16" r="3.5" fill="${p.accent}"/>`),
+  hot: [4, 3, 16, 16],
+});
+
 const toCss = (markup, [x, y]) =>
   `url("data:image/svg+xml,${encodeURIComponent(markup)}") ${x} ${y}`;
 

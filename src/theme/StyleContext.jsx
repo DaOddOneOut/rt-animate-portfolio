@@ -10,7 +10,7 @@ import {
   createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState,
 } from 'react';
 import { useLocation } from 'react-router-dom';
-import { STYLES, STYLE_ORDER, styleForPath, applyStyle, ensureFonts } from './styles';
+import { STYLES, STYLE_ORDER, PICKER_ORDER, styleForPath, applyStyle, ensureFonts } from './styles';
 
 const Ctx = createContext(null);
 export const useStyleEngine = () => useContext(Ctx);
@@ -147,6 +147,7 @@ export function StyleProvider({ children }) {
     () => ({
       styles: STYLES,
       order: STYLE_ORDER,
+      pickerOrder: PICKER_ORDER, // the ten drawn styles plus interface themes (Glass UI)
       mode,
       active,
       dark,

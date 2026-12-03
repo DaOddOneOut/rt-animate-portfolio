@@ -1,6 +1,6 @@
 // src/theme/StylePicker.jsx
 // Navbar control: pick Auto (each page has its own style), Shuffle (new random style per page),
-// or lock the whole site to one of the 10 styles.
+// or lock the whole site to one of the 10 drawn styles or the Glass UI interface theme.
 import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { HiOutlineSparkles, HiCheck } from 'react-icons/hi';
@@ -8,7 +8,7 @@ import { useStyleEngine } from './StyleContext';
 import { ensureFonts } from './styles';
 
 export default function StylePicker() {
-  const { styles, order, mode, active, dark, busy, setMode } = useStyleEngine();
+  const { styles, pickerOrder: order, mode, active, dark, busy, setMode } = useStyleEngine();
   const [open, setOpen] = useState(false);
   const wrap = useRef(null);
   const btn = useRef(null);

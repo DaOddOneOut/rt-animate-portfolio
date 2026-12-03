@@ -8,11 +8,14 @@ import { BRAND } from '../data/site';
 import NotFound from './NotFound';
 import { ViewableImage } from '../components/ImageViewer';
 import LoopVideo from '../components/LoopVideo';
+import Rise from '../components/Rise';
 
-function Figure({ f }) {
+function Figure({ f, index = 0 }) {
   const size = f.wide ? 'sm:col-span-2' : '';
   return (
-    <li className={`card overflow-hidden ${size}`}>
+    <li className={size}>
+      <Rise index={index} perRow={2}>
+      <div className="card h-full overflow-hidden">
       <div className="relative">
         {f.videoSrc ? (
           <LoopVideo src={f.videoSrc} poster={f.src} label={f.caption} />
@@ -26,6 +29,8 @@ function Figure({ f }) {
         )}
       </div>
       <p className="p-3 text-sm text-muted">{f.caption}</p>
+      </div>
+      </Rise>
     </li>
   );
 }
@@ -76,7 +81,7 @@ function Block({ b, project }) {
       )}
       {b.figures?.length > 0 && (
         <ul className="mt-4 grid gap-6 sm:grid-cols-2">
-          {b.figures.map((f) => <Figure key={f.file} f={f} />)}
+          {b.figures.map((f, i) => <Figure key={f.file} f={f} index={i} />)}
         </ul>
       )}
     </Section>
