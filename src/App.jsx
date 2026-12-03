@@ -13,13 +13,17 @@ import Footer from './components/Footer';
 import Loader from './components/Loader';
 import PageWrapper from './components/PageWrapper';
 import CustomCursor from './components/CustomCursor';
+import { ImageViewerProvider } from './components/ImageViewer';
 import Home from './pages/Home';
 import About from './pages/About';
 import Projects from './pages/Projects';
 import Contact from './pages/Contact';
 import NotFound from './pages/NotFound';
+import CaseStudy from './pages/CaseStudy';
 
 import addInkRipple from './effects/ink-ripple';
+import protectMedia from './effects/protect-media';
+import { applyMeta } from './data/seo';
 import './index.css';
 
 const PAGE_LABELS = { '/': 'Home', '/about': 'About', '/projects': 'Projects', '/contact': 'Contact' };
@@ -61,6 +65,10 @@ function Shell() {
   }, []);
 
   useEffect(() => addInkRipple(), []);
+  useEffect(() => protectMedia(), []);
+
+  // canonical address (rtanimate.com) for the page on screen; titles stay with each page
+  useEffect(() => applyMeta(shown.pathname), [shown.pathname]);
 
   // route changed: cover the screen in the destination style, swap the page, uncover
   useEffect(() => {
@@ -92,13 +100,16 @@ function Shell() {
 
       <Navbar />
       <main id="main" tabIndex={-1} className="flex-grow outline-none">
+        <ImageViewerProvider>
         <Routes location={shown} key={shown.pathname}>
           <Route path="/" element={<PageWrapper><Home /></PageWrapper>} />
           <Route path="/about" element={<PageWrapper><About /></PageWrapper>} />
           <Route path="/projects" element={<PageWrapper><Projects /></PageWrapper>} />
+          <Route path="/projects/:slug" element={<PageWrapper><CaseStudy /></PageWrapper>} />
           <Route path="/contact" element={<PageWrapper><Contact /></PageWrapper>} />
           <Route path="*" element={<PageWrapper><NotFound /></PageWrapper>} />
         </Routes>
+        </ImageViewerProvider>
       </main>
       <Footer />
 
