@@ -1,5 +1,5 @@
 // src/theme/styles.js
-// The 10 animation styles. Each one is a complete theme: palette (light + dark),
+// The 10 animation styles, plus the Glass UI interface theme (added Dec 3, 2026). Each one is a complete theme: palette (light + dark),
 // fonts, shape language, and the timing of its page transition.
 // Colors are hex here; the engine converts them to space-separated RGB CSS variables
 // so Tailwind can still do opacity (e.g. `bg-accent/20`).
@@ -16,6 +16,11 @@ export const STYLE_ORDER = [
   'chibi',
   'abstract',
 ];
+
+// Every option in the navbar style picker: the ten drawn styles plus interface themes. Interface
+// themes are not ways of drawing the character, so they stay out of STYLE_ORDER (the home-page
+// "ten styles" grid, the hero badge cycle and Shuffle) and borrow a drawn mascot (see `mascot`).
+export const PICKER_ORDER = [...STYLE_ORDER, 'glass'];
 
 // Which style each page opens in when the visitor is in "Auto" mode.
 export const PAGE_STYLES = {
@@ -367,6 +372,41 @@ export const STYLES = {
     dark: {
       bg: '#0a0a0a', bg2: '#161616', card: '#141414', ink: '#f1efe6', muted: '#b0ada0',
       line: '#f1efe6', accent: '#ff2e93', accent2: '#00e5ff', accent3: '#c6ff00', onAccent: '#0a0a0a', accentInk: '#ff2e93',
+    },
+  },
+  glass: {
+    id: 'glass',
+    name: 'Glass UI',
+    tag: 'Interface Motion',
+    blurb: 'Frosted layers, soft light and gentle depth: the look of modern app interfaces.',
+    refs: 'Modern app and OS interfaces',
+    theme: true, // an interface theme, not a drawing style
+    mascot: 'flat', // shows the Minimalist Flat drawing of the mascot
+    fonts: {
+      display: "'Manrope', sans-serif",
+      body: "'Inter', sans-serif",
+      google: 'family=Manrope:wght@600;800&family=Inter:wght@400;600',
+    },
+    fontScale: 1,
+    displayAdjust: 1,
+    shape: {
+      radius: '20px',
+      btnRadius: '14px',
+      borderW: '1px',
+      cardShadow: '0 10px 30px rgb(var(--line) / 0.12)',
+      btnShadow: '0 6px 18px rgb(var(--accent) / 0.35)',
+      case: 'none',
+      tracking: '-0.015em',
+      hStyle: 'normal',
+    },
+    fx: { cover: 640, reveal: 560 },
+    light: {
+      bg: '#dcecf2', bg2: '#cbe1ea', card: '#ffffff', ink: '#0c1f2a', muted: '#3c5866',
+      line: '#0c1f2a', accent: '#0b7d92', accent2: '#5b6cff', accent3: '#ff9f5a', onAccent: '#ffffff', accentInk: '#0a6c7e',
+    },
+    dark: {
+      bg: '#06161d', bg2: '#0c2530', card: '#12313f', ink: '#e6f6fb', muted: '#a3c3cf',
+      line: '#e6f6fb', accent: '#46d3e6', accent2: '#8c9bff', accent3: '#ffb27a', onAccent: '#04141a', accentInk: '#5fdcec',
     },
   },
 };

@@ -1,5 +1,5 @@
 // src/theme/StyleTransition.jsx
-// Ten full-screen page transitions, one per animation style. Each covers the screen
+// Full-screen page transitions, one per animation style (ten) plus the Glass UI theme. Each covers the screen
 // (phase "cover"), the page swaps underneath, then it uncovers (phase "reveal").
 // Colors come straight from the DESTINATION style's palette (not the CSS variables,
 // which still hold the old style until the swap).
@@ -529,6 +529,64 @@ function Abstract({ phase, pal, s, c, r, label }) {
   );
 }
 
+/* ---------------------------------------------------------- 11. Glass UI */
+// A frosted pane fades and settles over the page while soft light drifts in; the label pops in
+// from the center. On reveal the pane lifts away.
+function Glass({ phase, pal, s, c, r, label }) {
+  const blobs = [
+    { col: pal.accent, x: '18%', y: '28%', size: '55vmax' },
+    { col: pal.accent2, x: '78%', y: '70%', size: '50vmax' },
+    { col: pal.accent3, x: '62%', y: '12%', size: '36vmax' },
+  ];
+  return (
+    <>
+      <motion.div
+        className="absolute inset-0"
+        style={{ background: `linear-gradient(135deg, ${pal.bg} 0%, ${pal.bg2} 100%)` }}
+        initial={{ opacity: 0, scale: 1.04 }}
+        animate={
+          phase === 'cover'
+            ? { opacity: 1, scale: 1, ...cover(c * 0.7, 0, { ease: [0.22, 1, 0.36, 1] }) }
+            : { opacity: 0, scale: 1.02, ...cover(r * 0.7, r * 0.15, { ease: [0.22, 1, 0.36, 1] }) }
+        }
+      />
+      {blobs.map((b, i) => (
+        <motion.div
+          key={i}
+          className="absolute rounded-full"
+          style={{
+            left: b.x, top: b.y, width: b.size, height: b.size, background: b.col,
+            filter: 'blur(70px)', translateX: '-50%', translateY: '-50%',
+          }}
+          initial={{ opacity: 0, scale: 0.6 }}
+          animate={
+            phase === 'cover'
+              ? { opacity: 0.45, scale: 1, ...cover(c * 0.8, i * c * 0.06) }
+              : { opacity: 0, scale: 1.15, ...cover(r * 0.6) }
+          }
+        />
+      ))}
+      <Center>
+        <motion.div
+          className="rounded-3xl px-8 py-6"
+          style={{
+            background: `${pal.card}8c`, border: '1px solid rgba(255,255,255,0.45)',
+            boxShadow: '0 20px 60px rgba(0,0,0,0.18)', backdropFilter: 'blur(18px)', WebkitBackdropFilter: 'blur(18px)',
+          }}
+          initial={{ opacity: 0, scale: 0.85 }}
+          animate={
+            phase === 'cover'
+              ? { opacity: 1, scale: 1, transition: { type: 'spring', stiffness: 380, damping: 24, delay: c * 0.3 } }
+              : { opacity: 0, scale: 0.95, ...cover(r * 0.4) }
+          }
+        >
+          <Label s={s} pal={pal} text={label} size="clamp(2rem, 8vw, 5rem)" />
+        </motion.div>
+      </Center>
+    </>
+  );
+}
+
 const VARIANTS = {
   cel: Cel,
   vector: Vector,
@@ -540,6 +598,7 @@ const VARIANTS = {
   flat: Flat,
   chibi: Chibi,
   abstract: Abstract,
+  glass: Glass,
 };
 
 export default function StyleTransition({ fx, dark, onClock }) {

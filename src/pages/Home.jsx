@@ -7,6 +7,7 @@ import { realProjects } from '../data/projects';
 import links from '../data/links';
 import { BRAND } from '../data/site';
 import HeroMascot from '../components/HeroMascot';
+import Rise from '../components/Rise';
 import useHoverPlay from '../components/useHoverPlay';
 import { mascotImg } from '../data/assets';
 
@@ -70,9 +71,11 @@ function LatestWork() {
         <Link to="/projects" className="btn btn-ghost">View full portfolio</Link>
       </div>
       <ul className="grid gap-6 sm:grid-cols-3">
-        {picks.map((p) => (
+        {picks.map((p, i) => (
           <li key={p.slug} className="tilt">
-            <WorkCard p={p} />
+            <Rise index={i}>
+              <WorkCard p={p} />
+            </Rise>
           </li>
         ))}
       </ul>

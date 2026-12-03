@@ -1,9 +1,9 @@
 // src/components/ProjectsGallery.jsx
 // Sections: finished work (Real Projects), 3D & Motion, Spec Ads, then Concepts & Explorations.
 // Concept and in-development items always carry a visible status badge and a note about the visual.
+import Rise from './Rise';
 import { useCallback, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { motion } from 'framer-motion';
 import { realProjects, conceptProjects, STATUS } from '../data/projects';
 import { useStyleEngine } from '../theme/StyleContext';
 import ProjectMediaCard from './ProjectMediaCard';
@@ -14,12 +14,8 @@ function ProjectCard({ project, index, onOpen }) {
   const { styles } = useStyleEngine();
   const isFinished = project.status === 'real';
   return (
-    <motion.li
-      className="tilt"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.4, delay: index * 0.05 }}
-    >
+    <li className="tilt">
+      <Rise index={index}>
       <article className="card card-hover flex h-full flex-col overflow-hidden">
         <ProjectMediaCard
           project={project}
@@ -52,7 +48,8 @@ function ProjectCard({ project, index, onOpen }) {
           </div>
         </div>
       </article>
-    </motion.li>
+      </Rise>
+    </li>
   );
 }
 

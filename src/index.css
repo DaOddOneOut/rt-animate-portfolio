@@ -325,3 +325,64 @@ video {
   user-select: none;
   -webkit-user-select: none;
 }
+
+/* ------------------------------------------------ Glass UI theme (Dec 3, 2026) */
+.bd-glass { background: linear-gradient(140deg, rgb(var(--bg)) 0%, rgb(var(--bg2)) 100%); }
+.bd-glass .blob { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.5; animation: glass-drift 26s ease-in-out infinite alternate; }
+.bd-glass .g1 { width: 52vmax; height: 52vmax; left: -12vmax; top: -10vmax; background: rgb(var(--accent)); }
+.bd-glass .g2 { width: 46vmax; height: 46vmax; right: -14vmax; bottom: -16vmax; background: rgb(var(--accent2)); animation-duration: 32s; animation-direction: alternate-reverse; }
+.bd-glass .g3 { width: 30vmax; height: 30vmax; left: 45%; top: 30%; background: rgb(var(--accent3)); opacity: 0.28; animation-duration: 38s; }
+.dark .bd-glass .blob { opacity: 0.32; }
+.dark .bd-glass .g3 { opacity: 0.16; }
+.bd-glass .sheen { position: absolute; inset: 0; background: radial-gradient(120% 80% at 50% 0%, rgb(255 255 255 / 0.35), transparent 60%); }
+.dark .bd-glass .sheen { background: radial-gradient(120% 80% at 50% 0%, rgb(255 255 255 / 0.06), transparent 60%); }
+@keyframes glass-drift {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(6vmax, 4vmax) scale(1.08); }
+  100% { transform: translate(-4vmax, 7vmax) scale(0.95); }
+}
+
+/* frosted panels: translucent card over the drifting light, with a thin bright edge */
+html[data-style='glass'] .card {
+  background: rgb(var(--card) / 0.58);
+  border-color: rgb(255 255 255 / 0.55);
+  -webkit-backdrop-filter: blur(16px) saturate(1.35);
+  backdrop-filter: blur(16px) saturate(1.35);
+}
+html[data-style='glass'].dark .card { background: rgb(var(--card) / 0.55); border-color: rgb(255 255 255 / 0.12); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  html[data-style='glass'] .card { background: rgb(var(--card) / 0.92); }
+}
+html[data-style='glass'] .card-hover:hover,
+html[data-style='glass'] .card-hover:focus-within {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px rgb(var(--accent) / 0.25), 0 0 0 1px rgb(var(--accent) / 0.35);
+}
+html[data-style='glass'] .btn { border-color: rgb(255 255 255 / 0.35); }
+html[data-style='glass'] .btn-ghost {
+  background: rgb(var(--card) / 0.45); border-color: rgb(var(--line) / 0.18); box-shadow: none;
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+html[data-style='glass'] .chip { background: rgb(var(--card) / 0.5); border-color: rgb(var(--line) / 0.18); }
+html[data-style='glass'] .chip-on { background: rgb(var(--accent)); color: rgb(var(--on-accent)); border-color: transparent; }
+html[data-style='glass'] .input { background: rgb(var(--card) / 0.6); border-color: rgb(var(--line) / 0.2); border-radius: 12px; }
+
+/* -------------------------------------- Shimmer while images load (Dec 3, 2026) */
+/* src/effects/shimmer.js adds .is-loading to lazy images until they finish loading */
+img.is-loading {
+  background: linear-gradient(100deg, rgb(var(--bg2)) 30%, rgb(var(--card)) 50%, rgb(var(--bg2)) 70%);
+  background-size: 220% 100%;
+  animation: shimmer 1.3s linear infinite;
+}
+@keyframes shimmer { from { background-position: 120% 0; } to { background-position: -120% 0; } }
+@media (prefers-reduced-motion: reduce) { img.is-loading { animation: none; background: rgb(var(--bg2)); } }
+
+/* ------------------------------------------ Card hover glow for every style */
+/* Each drawn style keeps its own hover move (wobble, jerk, boing...); this only adds a soft accent
+   glow, so the lift reads in every style. A drop-shadow filter is used because most cards clip
+   their own overflow. Flat already fills with color and Pixel keeps its hard shadow. */
+.card-hover { transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s, background-color 0.2s, filter 0.25s ease; }
+.card-hover:hover, .card-hover:focus-within { filter: drop-shadow(0 14px 20px rgb(var(--accent) / 0.3)); }
+html[data-style='flat'] .card-hover:hover, html[data-style='pixel'] .card-hover:hover,
+html[data-style='flat'] .card-hover:focus-within, html[data-style='pixel'] .card-hover:focus-within,
+html[data-style='glass'] .card-hover:hover, html[data-style='glass'] .card-hover:focus-within { filter: none; }
