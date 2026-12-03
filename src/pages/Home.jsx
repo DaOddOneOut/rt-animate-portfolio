@@ -27,7 +27,7 @@ function WorkCard({ p }) {
       <div className="art-frame px-art relative aspect-[16/10] overflow-hidden border-b-[length:var(--border-w)] border-line">
         <img src={p.thumb || p.image} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" />
         {p.preview && enabled && (
-          <video
+          <video controlsList="nodownload"
             ref={ref}
             className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-300 ${active ? 'opacity-100' : 'opacity-0'}`}
             src={p.preview}
@@ -206,7 +206,7 @@ export default function Home() {
           <p className="text-sm text-muted">39 seconds · no sound · 2020 to 2026</p>
         </div>
         <div className="card overflow-hidden">
-          <video
+          <video controlsList="nodownload"
             className="block aspect-video w-full bg-black"
             src="/reel/rt-animation-reel.mp4"
             poster="/reel/rt-animation-reel.webp"

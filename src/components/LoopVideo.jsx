@@ -24,7 +24,7 @@ export default function LoopVideo({ src, poster, label }) {
   }, [reduce]);
 
   return (
-    <video
+    <video controlsList="nodownload"
       ref={ref}
       className="block aspect-square h-auto w-full bg-[#d8d8d8] object-contain"
       src={src}

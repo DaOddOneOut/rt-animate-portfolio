@@ -9,7 +9,7 @@ function MotionCard({ item }) {
   return (
     <li className="card flex flex-col overflow-hidden">
       <div className="relative aspect-video bg-black" {...handlers}>
-        <video
+        <video controlsList="nodownload"
           ref={ref}
           className="h-full w-full object-contain"
           src={`/motion/${item.slug}.mp4`}
@@ -63,7 +63,7 @@ export default function MotionWork() {
       <section aria-labelledby="motion-work" className="mb-16">
         <h2 id="motion-work" className="t-h2 mb-2">3D &amp; Motion</h2>
         <p className="mb-6 max-w-2xl text-muted">
-          Personal and school pieces from 2020, made in Cinema 4D and After Effects. Clips play without sound.
+          Selected 3D and motion coursework, 2020. Clips play without sound.
         </p>
         <Grid items={motionWork} />
       </section>

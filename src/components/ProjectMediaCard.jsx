@@ -49,7 +49,7 @@ export default function ProjectMediaCard({ project, className = '', onClick }) {
       )}
 
       {preview && canPreview && (
-        <video
+        <video controlsList="nodownload"
           ref={videoRef}
           className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-300 ${hovered ? 'opacity-100' : 'opacity-0'}`}
           muted

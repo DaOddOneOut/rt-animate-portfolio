@@ -134,7 +134,7 @@ export default function CaseStudy() {
 
       {cs.video && (
         <figure className="card mt-10 overflow-hidden p-0">
-          <video className="mx-auto max-h-[70vh] w-full bg-black object-contain" controls playsInline preload="metadata" poster={cs.videoPoster || undefined}>
+          <video controlsList="nodownload" className="mx-auto max-h-[70vh] w-full bg-black object-contain" controls playsInline preload="metadata" poster={cs.videoPoster || undefined}>
             <source src={cs.video} type="video/mp4" />
           </video>
           <figcaption className="p-3 text-sm text-muted">

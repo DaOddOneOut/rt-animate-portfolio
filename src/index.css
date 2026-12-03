@@ -315,3 +315,13 @@ html[data-cur='on'] :is(button:disabled, [aria-disabled='true']) { cursor: not-a
   header nav .btn { padding: 0.35rem 0.45rem !important; }
   header nav .btn svg { width: 1.05rem; height: 1.05rem; }
 }
+
+/* Harder to save artwork (Dec 3, 2026): no long-press save menu on iPhone, no drag or selection of
+   images and videos. Paired with src/effects/protect-media.js. */
+img,
+video {
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+  user-select: none;
+  -webkit-user-select: none;
+}

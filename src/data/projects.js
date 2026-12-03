@@ -115,9 +115,8 @@ const featured = [
           id: 'social',
           title: 'Social media applications',
           figures: [
-            { file: 'studio-banner', caption: 'RT.Animation creative studio banner (2172 × 724), exported from the Illustrator banner master.', wide: true },
+            { file: 'studio-banner', caption: 'RT.Animation creative studio banner (2172 × 724), exported from the Illustrator banner master; in use as the YouTube channel banner.', wide: true },
             { file: 'profile-icon', caption: 'Circular gold-rimmed profile icon, in use on RT.Animation social profiles.', small: true },
-            { file: 'youtube-concept', caption: 'YouTube banner concept. Final export and crop not yet confirmed, so it is shown here as a concept.', badge: 'Concept', wide: true },
           ],
         },
         {
@@ -136,10 +135,9 @@ const featured = [
             'Primary mascot (transparent PNG, 1122 × 1402): in use on the banners and the home page.',
             'Facebook banner (PNG export, 2172 × 724), with Illustrator masters RT_Banner.ai and RT_Banner_Master_v2.ai (Illustrator 27.4): in use.',
             'Outlined vector master of the RT. mark (RT-logo-outlined.svg): cleaned Dec 2, 2026, with ivory letters, a cut-out R counter and the gold period; in use for the site icon and the logo above.',
-            'Creative studio banner (PNG export, 2172 × 724), from the Illustrator banner master: received Dec 2, 2026.',
+            'Creative studio banner (PNG export, 2172 × 724), from the Illustrator banner master: received Dec 2, 2026; in use as the YouTube channel banner (owner confirmed Dec 3, 2026).',
             'Primary mascot in ten animation styles (transparent PNGs, 1254 × 1254): in use in the home-page style picker.',
             'Earlier mascot version (vest and tie): archived character variation.',
-            'YouTube banner (1672 × 941): concept; final export and crop to be confirmed.',
           ],
         },
       ],

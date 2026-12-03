@@ -22,6 +22,7 @@ import NotFound from './pages/NotFound';
 import CaseStudy from './pages/CaseStudy';
 
 import addInkRipple from './effects/ink-ripple';
+import protectMedia from './effects/protect-media';
 import { applyMeta } from './data/seo';
 import './index.css';
 
@@ -64,6 +65,7 @@ function Shell() {
   }, []);
 
   useEffect(() => addInkRipple(), []);
+  useEffect(() => protectMedia(), []);
 
   // canonical address (rtanimate.com) for the page on screen; titles stay with each page
   useEffect(() => applyMeta(shown.pathname), [shown.pathname]);
