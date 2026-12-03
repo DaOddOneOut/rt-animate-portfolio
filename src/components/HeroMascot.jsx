@@ -2,8 +2,8 @@
 // site styles (owner request, Dec 1, 2026).
 //  - Idle: the badge cross-fades through the ten styles. It pauses on hover/focus, when the tab is
 //    hidden, when the pause button is used (WCAG 2.2.2), and never starts for prefers-reduced-motion.
-//  - Hover or keyboard focus (desktop): the badge lands on the current page style and grows out with a
-//    reveal (circular by default, stepped for Pixel Art, a left-to-right wipe for Whiteboard).
+//  - Hover or keyboard focus (desktop): the badge lands on the current page style and pops in from its
+//    center (Dec 3, 2026; previously a circle that grew out of the corner).
 //  - Click: that style's mascot swaps into the big frame and the main mascot drops into the badge;
 //    click again to swap back. Touch screens: first tap reveals, second tap swaps.
 //  - The swap is not remembered: every visit to Home starts with the main mascot.
@@ -20,28 +20,13 @@ const CYCLE_MS = 2600;
 
 const styleImg = mascotImg;
 
-// Reveal shapes per style; everything else gets the circular reveal.
-function revealFor(id) {
-  if (id === 'pixel') {
-    return {
-      initial: { clipPath: 'circle(0% at 50% 50%)' },
-      animate: { clipPath: 'circle(75% at 50% 50%)' },
-      transition: { duration: 0.5, ease: (t) => Math.ceil(t * 6) / 6 },
-    };
-  }
-  if (id === 'whiteboard') {
-    return {
-      initial: { clipPath: 'inset(0 100% 0 0)' },
-      animate: { clipPath: 'inset(0 0% 0 0)' },
-      transition: { duration: 0.55, ease: 'easeInOut' },
-    };
-  }
-  return {
-    initial: { clipPath: 'circle(0% at 30% 70%)' },
-    animate: { clipPath: 'circle(80% at 30% 70%)' },
-    transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
-  };
-}
+// Reveal: a center pop-in for every style (owner request, Dec 3, 2026: no corner circle). The image
+// scales up from the middle of the badge with a small bounce.
+const POP = {
+  initial: { opacity: 0, scale: 0.35 },
+  animate: { opacity: 1, scale: 1 },
+  transition: { type: 'spring', stiffness: 420, damping: 22 },
+};
 
 export default function HeroMascot({ frame }) {
   const { styles, order, active } = useStyleEngine();
@@ -118,7 +103,7 @@ export default function HeroMascot({ frame }) {
       ? `Show the mascot in this page's style (${styleName})`
       : `Swap the ${styleName} version of the mascot into the main picture`;
 
-  const rv = revealFor(active);
+  const rv = POP;
 
   return (
     <>
@@ -131,21 +116,23 @@ export default function HeroMascot({ frame }) {
             width="800"
             height="800"
             className={`absolute inset-0 h-full w-full ${big.contain ? 'object-contain p-[4%]' : 'object-cover'}`}
-            initial={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.6, x: '-30%', y: '30%' }}
-            animate={{ opacity: 1, scale: 1, x: 0, y: 0 }}
+            initial={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.6 }}
+            animate={{ opacity: 1, scale: 1 }}
             exit={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.85 }}
-            transition={{ duration: reduceMotion ? 0.15 : 0.45, ease: [0.22, 1, 0.36, 1] }}
+            transition={reduceMotion ? { duration: 0.15 } : { type: 'spring', stiffness: 320, damping: 24 }}
           />
         </AnimatePresence>
       </div>
 
       <motion.div
         ref={badgeRef}
-        className="absolute -bottom-5 -left-5 z-10 h-24 w-24 origin-bottom-left sm:h-28 sm:w-28"
-        animate={reduceMotion ? {} : { y: revealed ? 0 : [0, -8, 0], scale: revealed ? 1.55 : 1 }}
+        className="absolute -bottom-5 -left-5 z-10 h-24 w-24 origin-center sm:h-28 sm:w-28"
+        // grows from its own center; the small shift keeps the larger badge inside the screen edge
+        animate={reduceMotion ? {} : { y: revealed ? '-14%' : [0, -8, 0], x: revealed ? '14%' : 0, scale: revealed ? 1.55 : 1 }}
         transition={{
-          y: { repeat: revealed ? 0 : Infinity, duration: 4, ease: 'easeInOut' },
-          scale: { type: 'spring', stiffness: 260, damping: 20 },
+          y: revealed ? { type: 'spring', stiffness: 320, damping: 22 } : { repeat: Infinity, duration: 4, ease: 'easeInOut' },
+          scale: { type: 'spring', stiffness: 320, damping: 18 },
+          x: { type: 'spring', stiffness: 320, damping: 22 },
         }}
         onHoverStart={() => !noHover && setRevealed(true)}
         onHoverEnd={() => !noHover && setRevealed(false)}

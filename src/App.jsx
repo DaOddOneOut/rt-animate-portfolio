@@ -13,6 +13,7 @@ import Footer from './components/Footer';
 import Loader from './components/Loader';
 import PageWrapper from './components/PageWrapper';
 import CustomCursor from './components/CustomCursor';
+import { ImageViewerProvider } from './components/ImageViewer';
 import Home from './pages/Home';
 import About from './pages/About';
 import Projects from './pages/Projects';
@@ -97,6 +98,7 @@ function Shell() {
 
       <Navbar />
       <main id="main" tabIndex={-1} className="flex-grow outline-none">
+        <ImageViewerProvider>
         <Routes location={shown} key={shown.pathname}>
           <Route path="/" element={<PageWrapper><Home /></PageWrapper>} />
           <Route path="/about" element={<PageWrapper><About /></PageWrapper>} />
@@ -105,6 +107,7 @@ function Shell() {
           <Route path="/contact" element={<PageWrapper><Contact /></PageWrapper>} />
           <Route path="*" element={<PageWrapper><NotFound /></PageWrapper>} />
         </Routes>
+        </ImageViewerProvider>
       </main>
       <Footer />
 

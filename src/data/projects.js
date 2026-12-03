@@ -291,7 +291,8 @@ const featured = [
       links: [{ label: 'Buy on Gumroad ($12)', href: 'https://animatrix186.gumroad.com/l/countdown-builder' }],
     },
   },
-  // Raf & Tre: owner-supplied details and promotional artwork (Dec 2, 2026). In development
+  // Raf & Tre: owner-supplied details and promotional artwork (Dec 2, 2026); turnaround clips,
+  // turnaround sheets, expression sheet and the lighthouse cove location added Dec 3, 2026. In development
   // (pre-production), so it sits with the concepts and carries the In development badge. The tools
   // are the owner's planned production workflow, not software already used to animate it. The owner's
   // AI disclosure is hidden for now at the owner's request (Dec 2, 2026).
@@ -335,8 +336,32 @@ const featured = [
           id: 'characters',
           title: 'Meet Raf and Tre',
           figures: [
+            { file: 'raf-turnaround-poster', video: 'raf-turnaround', caption: 'Raf: character turnaround.' },
+            { file: 'tre-turnaround-poster', video: 'tre-turnaround', caption: 'Tre: character turnaround.' },
             { file: 'raf', caption: 'Raf: promotional artwork (blue).' },
             { file: 'tre', caption: 'Tre: promotional artwork (red).' },
+          ],
+        },
+        {
+          id: 'turnarounds',
+          title: 'Character turnarounds',
+          figures: [
+            { file: 'raf-sheet', caption: 'Raf: character turnaround (8 views).', wide: true },
+            { file: 'tre-sheet', caption: 'Tre: character turnaround (8 views).', wide: true },
+          ],
+        },
+        {
+          id: 'expressions',
+          title: 'Expressions',
+          figures: [
+            { file: 'expressions', caption: 'Expression sheet: 10 expressions each for Raf and Tre.', wide: true },
+          ],
+        },
+        {
+          id: 'location',
+          title: 'Locations',
+          figures: [
+            { file: 'location-lighthouse-cove', caption: 'Environment concept: lighthouse cove at sunset, a location in the series.', wide: true },
           ],
         },
         {
@@ -434,7 +459,12 @@ const firstOf = (ctx, slug, exts) => exts.map((e) => tryGet(ctx, `${slug}${e}`))
 
 const resolveMedia = (slug, list) =>
   (list || [])
-    .map((g) => ({ ...g, src: firstOf(mediaCtx, `${slug}.${g.file}`, ['.webp', '.png', '.jpg']) }))
+    .map((g) => ({
+      ...g,
+      src: firstOf(mediaCtx, `${slug}.${g.file}`, ['.webp', '.png', '.jpg']),
+      // optional looping clip shown in place of the still (the still becomes its poster)
+      videoSrc: g.video ? firstOf(mediaCtx, `${slug}.${g.video}`, ['.mp4', '.webm']) : null,
+    }))
     .filter((g) => g.src);
 
 const projects = meta

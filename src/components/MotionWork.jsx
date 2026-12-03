@@ -1,5 +1,6 @@
 import { motionWork, specWork } from '../data/motion';
 import useHoverPlay from './useHoverPlay';
+import { ViewableImage } from './ImageViewer';
 
 // 3D & Motion: silent clips that load only when played (preload="none"), each with a poster still.
 // On desktop they also play while hovered (useHoverPlay); touch and reduced-motion visitors use the controls.
@@ -36,10 +37,10 @@ function MotionCard({ item }) {
           ))}
         </div>
         {item.extra && (
-          <a href={item.extra.src} target="_blank" rel="noreferrer" className="mt-1 flex items-center gap-3 text-sm text-accent-ink underline underline-offset-4">
+          <ViewableImage src={item.extra.src} caption={item.extra.label} className="mt-1 !flex items-center gap-3 text-sm text-accent-ink underline underline-offset-4">
             <img src={item.extra.src} alt="" width="96" height="56" loading="lazy" className="h-14 w-24 rounded object-cover" />
             {item.extra.label}
-          </a>
+          </ViewableImage>
         )}
       </div>
     </li>

@@ -6,15 +6,21 @@ import { Helmet } from 'react-helmet';
 import { findProject, STATUS } from '../data/projects';
 import { BRAND } from '../data/site';
 import NotFound from './NotFound';
+import { ViewableImage } from '../components/ImageViewer';
+import LoopVideo from '../components/LoopVideo';
 
 function Figure({ f }) {
   const size = f.wide ? 'sm:col-span-2' : '';
   return (
     <li className={`card overflow-hidden ${size}`}>
       <div className="relative">
-        <a href={f.src} target="_blank" rel="noopener noreferrer" aria-label={`${f.caption} Open full size`}>
-          <img src={f.src} alt={f.caption} loading="lazy" decoding="async" className={`h-auto w-full ${f.small ? 'mx-auto max-w-xs p-4' : ''}`} />
-        </a>
+        {f.videoSrc ? (
+          <LoopVideo src={f.videoSrc} poster={f.src} label={f.caption} />
+        ) : (
+          <ViewableImage src={f.src} caption={f.caption}>
+            <img src={f.src} alt={f.caption} loading="lazy" decoding="async" className={`h-auto w-full ${f.small ? 'mx-auto max-w-xs p-4' : ''}`} />
+          </ViewableImage>
+        )}
         {f.badge && (
           <span className="chip chip-on pointer-events-none absolute left-3 top-3 !text-xs font-bold uppercase tracking-wide">{f.badge}</span>
         )}
@@ -203,9 +209,9 @@ export default function CaseStudy() {
             <ul className="mb-10 grid gap-6">
               {cs.overviews.map((g) => (
                 <li key={g.file} className="card overflow-hidden">
-                  <a href={g.src} target="_blank" rel="noopener noreferrer" aria-label={`${g.caption} Open full size`}>
+                  <ViewableImage src={g.src} caption={g.caption}>
                     <img src={g.src} alt={g.caption} width="1600" height="1200" loading="lazy" decoding="async" className="h-auto w-full" />
-                  </a>
+                  </ViewableImage>
                   <p className="p-3 text-sm text-muted">{g.caption}</p>
                 </li>
               ))}
