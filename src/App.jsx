@@ -18,6 +18,7 @@ import Home from './pages/Home';
 import About from './pages/About';
 import Projects from './pages/Projects';
 import Contact from './pages/Contact';
+import StyleLab from './pages/StyleLab';
 import NotFound from './pages/NotFound';
 import CaseStudy from './pages/CaseStudy';
 
@@ -109,6 +110,7 @@ function Shell() {
           <Route path="/projects" element={<PageWrapper><Projects /></PageWrapper>} />
           <Route path="/projects/:slug" element={<PageWrapper><CaseStudy /></PageWrapper>} />
           <Route path="/contact" element={<PageWrapper><Contact /></PageWrapper>} />
+          <Route path="/style-lab" element={<PageWrapper><StyleLab /></PageWrapper>} />
           <Route path="*" element={<PageWrapper><NotFound /></PageWrapper>} />
         </Routes>
         </ImageViewerProvider>

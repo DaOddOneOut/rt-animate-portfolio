@@ -18,7 +18,30 @@ export const useStyleEngine = () => useContext(Ctx);
 const LS_MODE = 'rt-style-mode';
 const HOLD_MS = 90; // a beat on the fully covered screen so the label registers
 
+const validMode = (v) => v === 'auto' || v === 'shuffle' || !!STYLES[v];
+
+// Share links (Dec 4, 2026): ?style=<id> on any page picks that style (and remembers it) before the
+// first paint, so there is no flash of the default style. The parameter is removed from the
+// address bar once applied.
+const urlMode = () => {
+  try {
+    const v = new URLSearchParams(window.location.search).get('style');
+    return v && validMode(v) ? v : null;
+  } catch {
+    return null;
+  }
+};
+
 const readMode = () => {
+  const shared = urlMode();
+  if (shared) {
+    try {
+      localStorage.setItem(LS_MODE, shared);
+    } catch {
+      /* ignore */
+    }
+    return shared;
+  }
   try {
     const v = localStorage.getItem(LS_MODE);
     return v === 'auto' || v === 'shuffle' || STYLES[v] ? v : 'auto';
@@ -47,6 +70,18 @@ const pick = (pathname, mode, current) => {
 export function StyleProvider({ children }) {
   const location = useLocation();
   const [mode, setModeState] = useState(readMode);
+
+  // tidy the address bar after a share link has been applied
+  useEffect(() => {
+    try {
+      const url = new URL(window.location.href);
+      if (!url.searchParams.has('style')) return;
+      url.searchParams.delete('style');
+      window.history.replaceState(window.history.state, '', `${url.pathname}${url.search}${url.hash}`);
+    } catch {
+      /* ignore */
+    }
+  }, []);
   const [dark, setDark] = useState(readDark);
   const [active, setActive] = useState(() => pick(location.pathname, readMode(), null));
   const [fx, setFx] = useState({ style: null, phase: 'idle' });
