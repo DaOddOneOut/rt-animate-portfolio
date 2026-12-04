@@ -106,6 +106,9 @@ function StyleSection() {
         <button type="button" className={`btn ${mode === 'shuffle' ? '' : 'btn-ghost'}`} disabled={busy} aria-pressed={mode === 'shuffle'} onClick={() => setMode('shuffle')}>
           Shuffle every page
         </button>
+        <Link to="/style-lab" className="self-center text-accent-ink underline underline-offset-4">
+          Explore every style in the Style Lab
+        </Link>
       </div>
 
       <ul className="mt-8 grid grid-cols-4 gap-1.5 sm:grid-cols-5 sm:gap-3 lg:grid-cols-10">
@@ -130,7 +133,7 @@ function StyleSection() {
       </ul>
 
       <div className="card mt-8 grid items-center gap-5 p-5 sm:grid-cols-[9rem_1fr]" aria-live="polite">
-        <img src={mascotImg(active)} alt={`The RT.Animation mascot drawn in the ${s.name} style`} width="800" height="800" className="mx-auto aspect-square w-36" />
+        <img src={mascotImg(active)} alt={`The RT.Animation mascot drawn in the ${styles[s.mascot || active].name} style`} width="800" height="800" className="mx-auto aspect-square w-36" />
         <div>
           <p className="text-sm text-muted">{mode === 'auto' ? 'This page is drawn in' : mode === 'shuffle' ? 'Shuffled to' : 'Showing'}</p>
           <h3 className="t-h2">{s.name}</h3>

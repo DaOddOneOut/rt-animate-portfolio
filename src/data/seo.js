@@ -6,7 +6,7 @@
 import { findProject } from './projects';
 
 export const SITE_URL = 'https://rtanimate.com';
-const PAGES = ['/', '/projects', '/about', '/contact'];
+const PAGES = ['/', '/projects', '/about', '/contact', '/style-lab'];
 
 // Returns { canonical, noindex } for a path.
 export function metaFor(pathname) {
