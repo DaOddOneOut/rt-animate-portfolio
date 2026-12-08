@@ -15,7 +15,16 @@
   --font-scale: 1.12; --display-adjust: 1;
 }
 
-html { font-size: calc(16px * var(--font-scale)); scroll-behavior: smooth; }
+/* Dec 8, 2026: the base size no longer scales per style (that stretched all spacing and made pages
+   jump when switching). Instead every body font is evened out to the same lowercase height, so
+   handwriting and pixel fonts read at the same size as the rest without resizing the layout.
+   Headings keep their personality through --display-adjust. Browsers without font-size-adjust
+   keep the old per-style scaling. */
+html { font-size: 16px; scroll-behavior: smooth; font-size-adjust: 0.52; }
+h1, h2, h3, h4, .t-hero, .t-h1, .t-h2, .t-h3, .font-display, .btn { font-size-adjust: none; }
+@supports not (font-size-adjust: 0.52) {
+  html { font-size: calc(16px * var(--font-scale)); }
+}
 body {
   background: rgb(var(--bg));
   color: rgb(var(--ink));
@@ -386,3 +395,16 @@ img.is-loading {
 html[data-style='flat'] .card-hover:hover, html[data-style='pixel'] .card-hover:hover,
 html[data-style='flat'] .card-hover:focus-within, html[data-style='pixel'] .card-hover:focus-within,
 html[data-style='glass'] .card-hover:hover, html[data-style='glass'] .card-hover:focus-within { filter: none; }
+
+/* Minimalist Flat (Dec 8, 2026): a hovered card fills with the accent color; labels and buttons
+   inside it get a light see-through backing so their text stays readable (it used to match).
+   Style samples (.sample-btn) keep their own style's look. */
+html[data-style='flat'] .card-hover:hover .chip,
+html[data-style='flat'] .card-hover:hover .btn-ghost,
+html[data-style='flat'] .card-hover:hover .btn:not(.btn-ghost):not(.sample-btn) {
+  background: rgb(var(--on-accent) / 0.14);
+  color: rgb(var(--on-accent));
+  border-color: rgb(var(--on-accent) / 0.35);
+  box-shadow: none;
+}
+html[data-style='flat'] .card-hover:hover .input { background: rgb(var(--on-accent) / 0.1); color: rgb(var(--on-accent)); }

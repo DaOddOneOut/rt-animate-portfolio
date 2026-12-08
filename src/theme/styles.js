@@ -460,7 +460,9 @@ export function styleVars(id, dark) {
     '--h-style': sh.hStyle,
     '--font-display': s.fonts.display,
     '--font-body': s.fonts.body,
-    '--display-adjust': String(s.displayAdjust),
+    // headings keep their old per-style size: the base text size no longer scales the whole page
+    // (Dec 8, 2026), so the old page-wide scale is folded into the heading adjustment instead
+    '--display-adjust': String(+(s.displayAdjust * s.fontScale).toFixed(3)),
   });
   return vars;
 }
