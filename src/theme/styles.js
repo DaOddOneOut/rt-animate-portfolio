@@ -28,6 +28,7 @@ export const PAGE_STYLES = {
   '/about': 'whiteboard',
   '/projects': 'vector',
   '/contact': 'pixel',
+  '/style-lab': 'flat', // clean default so the style samples stand out
 };
 export const FALLBACK_STYLE = 'abstract'; // 404 and anything unknown
 

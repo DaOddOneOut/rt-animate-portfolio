@@ -4,6 +4,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { HiOutlineSparkles, HiCheck } from 'react-icons/hi';
+import { Link } from 'react-router-dom';
 import { useStyleEngine } from './StyleContext';
 import { ensureFonts } from './styles';
 
@@ -130,6 +131,13 @@ export default function StylePicker() {
                 );
               })}
             </ul>
+            <Link
+              to="/style-lab"
+              onClick={() => setOpen(false)}
+              className="mt-2 block rounded-lg px-2.5 py-2 text-sm font-bold text-accent-ink underline underline-offset-4 hover:bg-bg2"
+            >
+              See every style in the Style Lab
+            </Link>
           </motion.div>
         )}
       </AnimatePresence>
