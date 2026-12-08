@@ -57,6 +57,27 @@ const readDark = () => {
   }
 };
 
+// Keep your place when the style changes (Dec 8, 2026): before the swap, note the first piece of
+// content visible under the top bar and where it sits on screen; after the new style is applied
+// (and again once its fonts have loaded) scroll so that piece is back in the same spot.
+// Small pieces only (headings, paragraphs, images), so the anchor sits right where you are looking;
+// the first one fully below the top bar wins.
+const ANCHOR_SEL = 'main h1, main h2, main h3, main p, main figure, main img, main video, main li';
+const captureAnchor = () => {
+  if (typeof document === 'undefined' || window.scrollY < 40) return null; // at the top: nothing to keep
+  const els = document.querySelectorAll(ANCHOR_SEL);
+  for (let i = 0; i < els.length; i += 1) {
+    const r = els[i].getBoundingClientRect();
+    if (r.top >= 90 && r.height > 0 && r.top < window.innerHeight) return { el: els[i], top: r.top };
+  }
+  return null;
+};
+const restoreAnchor = (a) => {
+  if (!a || !a.el.isConnected) return;
+  const delta = a.el.getBoundingClientRect().top - a.top;
+  if (Math.abs(delta) > 1) window.scrollTo({ top: window.scrollY + delta, behavior: 'instant' });
+};
+
 // Which style should a given page use right now?
 const pick = (pathname, mode, current) => {
   if (mode === 'auto') return styleForPath(pathname);
@@ -91,9 +112,23 @@ export function StyleProvider({ children }) {
   const timers = useRef([]);
   const advanceRef = useRef(() => {});
 
+  const anchorRef = useRef(null);
+
   // Apply the theme before paint so there is never a flash of the wrong style.
   useLayoutEffect(() => {
     applyStyle(active, dark);
+    const a = anchorRef.current;
+    if (!a) return;
+    anchorRef.current = null;
+    restoreAnchor(a);
+    // fonts for the new style may still be loading; settle again once they arrive, unless the
+    // visitor has scrolled in the meantime
+    const settledAt = window.scrollY;
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => {
+        if (Math.abs(window.scrollY - settledAt) < 2) restoreAnchor(a);
+      });
+    }
   }, [active, dark]);
 
   useEffect(() => {
@@ -173,7 +208,14 @@ export function StyleProvider({ children }) {
       }
       const target = pick(location.pathname, next, active);
       if (target === active) return; // nothing visually changes
-      play(target, () => setActive(target), STYLES[target].name);
+      play(
+        target,
+        () => {
+          anchorRef.current = captureAnchor();
+          setActive(target);
+        },
+        STYLES[target].name,
+      );
     },
     [location.pathname, active, play],
   );

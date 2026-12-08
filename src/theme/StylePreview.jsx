@@ -39,7 +39,7 @@ export default function StylePreview({ id, dark, compact = false }) {
           ))}
         </div>
         {!compact && (
-          <span className="btn" style={{ fontSize: 'calc(0.75rem * var(--display-adjust))', padding: '0.25rem 0.8rem', pointerEvents: 'none', whiteSpace: 'nowrap' }}>
+          <span className="btn sample-btn" style={{ fontSize: 'calc(0.75rem * var(--display-adjust))', padding: '0.25rem 0.8rem', pointerEvents: 'none', whiteSpace: 'nowrap' }}>
             Button
           </span>
         )}

@@ -18,6 +18,8 @@
 //   <slug>.blur.webp   tiny blurred placeholder (optional)
 //   <slug>.preview.webm | .mp4   optional hover / lightbox clip
 
+import MEDIA_SIZES from './media-sizes.json';
+
 export const STATUS = {
   real: { label: 'Completed project' },
   'in-development': { label: 'In development' },
@@ -455,11 +457,19 @@ function tryGet(ctx, filename) {
 
 const firstOf = (ctx, slug, exts) => exts.map((e) => tryGet(ctx, `${slug}${e}`)).find(Boolean) || null;
 
+// Width and height of each image (from scripts/media-sizes.js), so pages reserve the right space
+// before it loads. Returns {} when unknown.
+const sizeOf = (base, exts) => {
+  const name = exts.map((e) => `${base}${e}`).find((n) => MEDIA_SIZES[n]);
+  return name ? { width: MEDIA_SIZES[name][0], height: MEDIA_SIZES[name][1] } : {};
+};
+
 const resolveMedia = (slug, list) =>
   (list || [])
     .map((g) => ({
       ...g,
       src: firstOf(mediaCtx, `${slug}.${g.file}`, ['.webp', '.png', '.jpg']),
+      ...sizeOf(`${slug}.${g.file}`, ['.webp', '.png', '.jpg']),
       // optional looping clip shown in place of the still (the still becomes its poster)
       videoSrc: g.video ? firstOf(mediaCtx, `${slug}.${g.video}`, ['.mp4', '.webm']) : null,
     }))
@@ -471,6 +481,7 @@ const projects = meta
     ...p,
     tools: p.tools || [],
     image: firstOf(imagesCtx, p.slug, ['.webp', '.png', '.jpg', '.jpeg']),
+    imageSize: sizeOf(p.slug, ['.webp', '.png', '.jpg', '.jpeg']),
     thumb: firstOf(imagesCtx, p.slug, ['.card.webp']),
     blur: firstOf(imagesCtx, p.slug, ['.blur.webp', '.blur.png', '.blur.jpg']),
     preview: firstOf(videosCtx, p.slug, ['.preview.webm', '.preview.mp4']),

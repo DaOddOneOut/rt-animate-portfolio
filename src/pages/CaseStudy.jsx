@@ -21,7 +21,7 @@ function Figure({ f, index = 0 }) {
           <LoopVideo src={f.videoSrc} poster={f.src} label={f.caption} />
         ) : (
           <ViewableImage src={f.src} caption={f.caption}>
-            <img src={f.src} alt={f.caption} loading="lazy" decoding="async" className={`h-auto w-full ${f.small ? 'mx-auto max-w-xs p-4' : ''}`} />
+            <img src={f.src} alt={f.caption} width={f.width} height={f.height} loading="lazy" decoding="async" className={`h-auto w-full ${f.small ? 'mx-auto max-w-xs p-4' : ''}`} />
           </ViewableImage>
         )}
         {f.badge && (
@@ -132,7 +132,7 @@ export default function CaseStudy() {
 
       {cs.cover && project.image && (
         <figure className="card mt-10 overflow-hidden p-0">
-          <img src={project.image} alt={project.imageAlt || title} width="1600" height="1200" decoding="async" className="h-auto w-full" />
+          <img src={project.image} alt={project.imageAlt || title} width={project.imageSize?.width || 1600} height={project.imageSize?.height || 1200} decoding="async" className="h-auto w-full" />
           <figcaption className="p-3 text-sm text-muted">{cs.cover.caption}</figcaption>
         </figure>
       )}
@@ -215,7 +215,7 @@ export default function CaseStudy() {
               {cs.overviews.map((g) => (
                 <li key={g.file} className="card overflow-hidden">
                   <ViewableImage src={g.src} caption={g.caption}>
-                    <img src={g.src} alt={g.caption} width="1600" height="1200" loading="lazy" decoding="async" className="h-auto w-full" />
+                    <img src={g.src} alt={g.caption} width={g.width || 1600} height={g.height || 1200} loading="lazy" decoding="async" className="h-auto w-full" />
                   </ViewableImage>
                   <p className="p-3 text-sm text-muted">{g.caption}</p>
                 </li>
@@ -227,7 +227,7 @@ export default function CaseStudy() {
           <ul className="grid gap-6 sm:grid-cols-2">
             {cs.previews.map((g) => (
               <li key={g.file} className="card overflow-hidden">
-                <img src={g.src} alt={g.caption} width="1080" height="1040" loading="lazy" decoding="async" className="h-auto w-full" />
+                <img src={g.src} alt={g.caption} width={g.width || 1080} height={g.height || 1040} loading="lazy" decoding="async" className="h-auto w-full" />
                 <p className="p-3 text-sm text-muted">{g.caption}</p>
               </li>
             ))}
