@@ -37,6 +37,92 @@ export const VISUAL_SOURCES = {
 // FEATURED PROJECTS (Website & Portfolio Handoff, Nov 25, 2026).
 // Unpublished until the owner confirms role, tools, status and supplies source media.
 const featured = [
+  // Case study for the finished 8-piece film (drafted by the Sunday sprint, Dec 20, 2026). Hidden until
+  // the owner approves the wording and supplies the images: set `published: true` to show it.
+  // Facts: owner-confirmed piece list and YouTube link (Dec 15, 2026); tools and solo work (Dec 2026).
+  // Images to add in src/assets/projects/ (a figure stays hidden until its file exists):
+  //   592-in-motion.webp, .card.webp, .blur.webp   cover
+  //   592-in-motion.still-1.webp, .still-2.webp, .still-3.webp
+  //   592-in-motion.render-before.webp, .render-after.webp
+  // OWNER TO CONFIRM: role wording, and whether any AI tool belongs in `tools` for the first 8 pieces.
+  {
+    slug: '592-in-motion',
+    title: '592 in Motion',
+    status: 'real',
+    published: false,
+    summary: 'A beat-synced short that celebrates Guyana in eight animated pieces, made in a dithered 3D style.',
+    credit: 'Concept, 3D & animation',
+    year: 2026,
+    role: 'Concept, 3D modeling, animation, compositing and edit. Self-initiated RT.Animation original.',
+    tools: ['Blender', 'After Effects', 'Illustrator'],
+    aiAssisted: false,
+    visual: 'final',
+    imageAlt: 'Still from 592 in Motion, an animated short about Guyana',
+    caseStudy: {
+      cover: { caption: 'Still from the finished 8-piece film.' },
+      youtube: {
+        id: '0dCvzArhazE',
+        vertical: true,
+        title: '592 in Motion, the 8-piece film',
+        caption: 'The finished 8-piece film. Playing it loads the video from YouTube.',
+      },
+      blocks: [
+        {
+          id: 'overview',
+          title: 'Project overview',
+          text: [
+            '592 is Guyana\u2019s country calling code, and this film is a love letter to the place behind it. Eight pieces of Guyanese life each get a moment on screen, cut to the beat.',
+            'The goal was to show a culture that rarely appears in motion design, in a style that feels handmade and modern at the same time.',
+          ],
+        },
+        {
+          id: 'pieces',
+          title: 'The eight pieces',
+          list: [
+            'Stabroek Market clock',
+            'Umana Yana',
+            'Victoria Regia lily',
+            'Pepperpot',
+            'Cricket',
+            'Minibus',
+            'Easter kite',
+            'The Golden Arrowhead',
+          ],
+          figures: [
+            { file: 'still-1', caption: 'Still from the film.' },
+            { file: 'still-2', caption: 'Still from the film.' },
+            { file: 'still-3', caption: 'Still from the film.', wide: true },
+          ],
+        },
+        {
+          id: 'look',
+          title: 'Finding the look',
+          text: [
+            'Each piece was modeled in Blender, then given a dithered, limited-color finish that turns clean 3D into something closer to print. After Effects handled the timing to the music.',
+          ],
+          figures: [
+            { file: 'render-before', caption: 'Before: the Blender render.' },
+            { file: 'render-after', caption: 'After: the dithered final.' },
+          ],
+        },
+        {
+          id: 'scope',
+          title: 'Starting with eight',
+          text: [
+            'The idea began as 16 pieces. I finished an 8-piece version first so there was a complete film to release and learn from. The full 16-piece film is in progress.',
+          ],
+        },
+        { id: 'role', title: 'My role and tools', role: true },
+        {
+          id: 'credit',
+          title: 'Inspiration',
+          text: ['The format was inspired by bytecent\u2019s \u201c16 pieces of Japan\u201d.'],
+        },
+      ],
+      linksTitle: 'Watch the film',
+      links: [{ label: 'Watch on YouTube', href: 'https://youtube.com/shorts/0dCvzArhazE' }],
+    },
+  },
   // Case study built from the Brand Asset Register v1.1, the Branding & Social Media Handoff,
   // TEST 008 and owner-supplied files (Nov 26, 2026). Only verified facts; wording
   // approved by the owner on Nov 26, 2026.

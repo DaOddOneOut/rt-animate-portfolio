@@ -1,5 +1,13 @@
 # Changes
 
+## 592 in Motion case study, hidden draft (December 20, 2026)
+
+On branch `sunday-sprint/2026-12-20` only. Not merged, not deployed.
+
+- Added a case study for the finished 8-piece film at `/projects/592-in-motion`, with `published: false`, so nothing shows until the owner approves it.
+- Case studies can now include a YouTube video (`caseStudy.youtube`). It loads from YouTube only after the visitor presses play.
+- To publish: add the images named in the comment above the entry, confirm the role and tools, set `published: true`, and add the page to `public/sitemap.xml`.
+
 ## Phase 1D owner decisions (November 26, 2026)
 
 Owner-approved; pushed with 270bace to the PR #4 Preview only.
