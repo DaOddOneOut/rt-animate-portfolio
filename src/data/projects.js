@@ -37,8 +37,7 @@ export const VISUAL_SOURCES = {
 // FEATURED PROJECTS (Website & Portfolio Handoff, Nov 25, 2026).
 // Unpublished until the owner confirms role, tools, status and supplies source media.
 const featured = [
-  // Case study for the finished 8-piece film (drafted by the Sunday sprint, Dec 20, 2026). Hidden until
-  // the owner approves the wording and supplies the images: set `published: true` to show it.
+  // Case study for the finished 8-piece film (drafted Dec 20, 2026; approved and illustrated Dec 22, 2026).
   // Facts: owner-confirmed piece list and YouTube link (Dec 15, 2026); tools and solo work (Dec 2026).
   // Images to add in src/assets/projects/ (a figure stays hidden until its file exists):
   //   592-in-motion.webp, .card.webp, .blur.webp   cover
@@ -49,7 +48,7 @@ const featured = [
     slug: '592-in-motion',
     title: '592 in Motion',
     status: 'real',
-    published: false,
+    published: true, // owner approved the wording Dec 22, 2026
     summary: 'A beat-synced short that celebrates Guyana in eight animated pieces, made in a dithered 3D style.',
     credit: 'Concept, 3D & animation',
     year: 2026,
@@ -59,7 +58,7 @@ const featured = [
     visual: 'final',
     imageAlt: 'Still from 592 in Motion, an animated short about Guyana',
     caseStudy: {
-      cover: { caption: 'Still from the finished 8-piece film.' },
+      cover: { caption: 'Stabroek Market clock, Canje pheasant and pepperpot, from the finished 8-piece film.' },
       youtube: {
         id: '0dCvzArhazE',
         vertical: true,
@@ -84,14 +83,14 @@ const featured = [
             'Victoria Regia lily',
             'Pepperpot',
             'Cricket',
-            'Minibus',
+            'Canje pheasant (hoatzin), the national bird',
             'Easter kite',
             'The Golden Arrowhead',
           ],
           figures: [
-            { file: 'still-1', caption: 'Still from the film.' },
-            { file: 'still-2', caption: 'Still from the film.' },
-            { file: 'still-3', caption: 'Still from the film.', wide: true },
+            { file: 'still-1', caption: 'Stabroek Market clock.' },
+            { file: 'still-2', caption: 'Canje pheasant.' },
+            { file: 'still-3', caption: 'Umana Yana, Victoria Regia lily and Easter kite.', wide: true },
           ],
         },
         {
@@ -109,7 +108,7 @@ const featured = [
           id: 'scope',
           title: 'Starting with eight',
           text: [
-            'The idea began as 16 pieces. I finished an 8-piece version first so there was a complete film to release and learn from. The full 16-piece film is in progress.',
+            'The idea began as 16 pieces. I finished an 8-piece version first so there was a complete film to release and learn from. The full 16-piece film is planned for February 2027.',
           ],
         },
         { id: 'role', title: 'My role and tools', role: true },
@@ -480,7 +479,7 @@ const featured = [
 // actually used to make the preview visuals; no animation software is claimed.
 const CONCEPT = {
   status: 'concept',
-  published: true,
+  published: false, // hidden Dec 22, 2026 (owner approved): placeholders for unmade work
   role: 'Concept direction.',
   tools: [],
   aiAssisted: false,

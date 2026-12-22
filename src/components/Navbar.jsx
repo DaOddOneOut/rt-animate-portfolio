@@ -42,8 +42,9 @@ export default function Navbar() {
       className="sticky top-0 z-50 border-b-[length:var(--border-w)] border-line bg-bg/85 backdrop-blur-md"
     >
       <nav aria-label="Main" className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
-        <Link to="/" className="t-h3 shrink-0 whitespace-nowrap text-accent-ink max-[440px]:!text-[0.8rem]" aria-label={`${BRAND} home`}>
-          {BRAND}
+        {/* Official RT. mark on navy: the same in every style and in dark mode. */}
+        <Link to="/" className="block shrink-0" style={{ background: '#0b1526', borderRadius: 8, padding: '7px 11px' }} aria-label={`${BRAND} home`}>
+          <img src="/RT-logo.svg" alt="" width="61" height="32" style={{ display: 'block', width: 61, height: 32, filter: 'none' }} />
         </Link>
 
         <ul className="hidden items-center gap-7 text-lg md:flex">

@@ -12,7 +12,8 @@ const C4D = 'Cinema 4D';
 const AE = 'After Effects';
 const PR = 'Premiere Pro';
 
-export const motionWork = [
+// `show: false` keeps a clip here but off the page (trimmed to the strongest pieces Dec 22, 2026).
+const allMotion = [
   {
     slug: 'character-walk',
     title: '3D Character: Outfit & Walk Cycle',
@@ -24,6 +25,7 @@ export const motionWork = [
   },
   {
     slug: 'spider-giraffe',
+    show: false,
     title: 'Creature Model: Spider-Giraffe',
     blurb: 'Original creature, modeled, UV-mapped and texture-painted, on a turntable.',
     kind: 'Coursework',
@@ -56,6 +58,7 @@ export const motionWork = [
   },
   {
     slug: 'flip-grid',
+    show: false,
     title: 'Flip Grid Countdown',
     blurb: 'A wall of tiles flips to count down from 3.',
     kind: 'Coursework',
@@ -64,6 +67,7 @@ export const motionWork = [
   },
   {
     slug: 'solar-system',
+    show: false,
     title: 'Solar System',
     blurb: 'The sun and planets drifting through a star field.',
     kind: 'Coursework',
@@ -72,6 +76,7 @@ export const motionWork = [
   },
   {
     slug: 'thrillimation-intro',
+    show: false,
     title: 'Thrillimation: Logo Intro',
     blurb: '3D title reveal for the Thrillimation showcase.',
     kind: 'Coursework',
@@ -80,6 +85,7 @@ export const motionWork = [
   },
   {
     slug: 'thrillimation-bumper',
+    show: false,
     title: 'Thrillimation: Bumper',
     blurb: 'Vortex transition bumper that frames clips from the showcase.',
     kind: 'Coursework',
@@ -104,6 +110,8 @@ export const motionWork = [
     tools: ['Adobe Illustrator', AE],
   },
 ];
+
+export const motionWork = allMotion.filter((m) => m.show !== false);
 
 export const specWork = [
   {

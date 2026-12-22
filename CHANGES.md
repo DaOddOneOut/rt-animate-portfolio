@@ -1,5 +1,13 @@
 # Changes
 
+## 592 leads, tighter portfolio, new reel (December 22, 2026)
+
+On branch `portfolio-592-lead` only. Owner approved the direction; not merged, not deployed to rtanimate.com.
+
+- 592 in Motion case study published with cover and stills. The piece list now matches the film (Canje pheasant, not minibus). No before image yet, so that pair stays hidden.
+- Six concept placeholders and five coursework clips hidden, not deleted (`published: false`, `show: false`).
+- New 30-second reel with music. Official RT. mark fixed in the menu in every style. New Home message.
+
 ## 592 in Motion case study, hidden draft (December 20, 2026)
 
 On branch `sunday-sprint/2026-12-20` only. Not merged, not deployed.
