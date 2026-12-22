@@ -98,7 +98,7 @@ export default function ProjectsGallery() {
           <span className="scribble">Portfolio</span>
         </h1>
         <p className="mt-4 max-w-2xl text-lg text-muted">
-          Finished work is listed first. Concepts and projects still in development are kept in their own section, and every one of them is labeled.
+          Finished work is listed first. Projects still in development are kept in their own section and labeled.
         </p>
       </header>
 
@@ -120,8 +120,8 @@ export default function ProjectsGallery() {
 
       <Section
         id="concepts"
-        title="Concepts & Explorations"
-        intro="Ideas, pitches and work in progress. Visuals here are temporary concept previews. They are not finished pieces and not client work."
+        title="In Development"
+        intro="Original work I am still building."
         items={conceptProjects}
         onOpen={open}
         empty="Concept previews will be added here as projects get underway."

@@ -1,5 +1,22 @@
 # Changes
 
+## 592 leads, tighter portfolio, new reel (December 22, 2026)
+
+On branch `portfolio-592-lead` only. Owner approved the direction; not merged, not deployed to rtanimate.com.
+
+- 592 in Motion case study published with cover and stills. The piece list now matches the film (Canje pheasant, not minibus). No before image yet, so that pair stays hidden.
+- Added the Bikini Bottoms Up shop as a client project (shown with permission) and credited Claude's assistance on 592.
+- Six concept placeholders and five coursework clips hidden, not deleted (`published: false`, `show: false`).
+- New 30-second reel with music. Official RT. mark fixed in the menu in every style. New Home message.
+
+## 592 in Motion case study, hidden draft (December 20, 2026)
+
+On branch `sunday-sprint/2026-12-20` only. Not merged, not deployed.
+
+- Added a case study for the finished 8-piece film at `/projects/592-in-motion`, with `published: false`, so nothing shows until the owner approves it.
+- Case studies can now include a YouTube video (`caseStudy.youtube`). It loads from YouTube only after the visitor presses play.
+- To publish: add the images named in the comment above the entry, confirm the role and tools, set `published: true`, and add the page to `public/sitemap.xml`.
+
 ## Phase 1D owner decisions (November 26, 2026)
 
 Owner-approved; pushed with 270bace to the PR #4 Preview only.

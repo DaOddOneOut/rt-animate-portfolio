@@ -68,7 +68,7 @@ export default function MotionWork() {
       <section aria-labelledby="motion-work" className="mb-16">
         <h2 id="motion-work" className="t-h2 mb-2">3D &amp; Motion</h2>
         <p className="mb-6 max-w-2xl text-muted">
-          Selected 3D and motion coursework, 2020. Clips play without sound.
+          Selected 3D and motion pieces from 2020. Clips play without sound.
         </p>
         <Grid items={motionWork} />
       </section>

@@ -9,6 +9,7 @@ import NotFound from './NotFound';
 import { ViewableImage } from '../components/ImageViewer';
 import LoopVideo from '../components/LoopVideo';
 import Rise from '../components/Rise';
+import YouTubeEmbed from '../components/YouTubeEmbed';
 
 function Figure({ f, index = 0 }) {
   const size = f.wide ? 'sm:col-span-2' : '';
@@ -145,6 +146,13 @@ export default function CaseStudy() {
           <figcaption className="p-3 text-sm text-muted">
             Promo video for the pack, recorded in ProPresenter. Lyrics and speaker name are example text.
           </figcaption>
+        </figure>
+      )}
+
+      {cs.youtube && (
+        <figure className="card mt-10 overflow-hidden p-0">
+          <YouTubeEmbed id={cs.youtube.id} title={cs.youtube.title} vertical={cs.youtube.vertical} poster={project.image} />
+          <figcaption className="p-3 text-sm text-muted">{cs.youtube.caption}</figcaption>
         </figure>
       )}
 

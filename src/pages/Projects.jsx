@@ -10,7 +10,7 @@ export default function Projects() {
         <title>{`${BRAND} | Portfolio`}</title>
         <meta
           name="description"
-          content="Rich’s animation and motion design portfolio: finished projects, plus concepts and work in development, each clearly labeled."
+          content="Rich’s animation and motion design portfolio: finished projects, 3D and motion pieces, and original work in development."
         />
       </Helmet>
       <ProjectsGallery />
