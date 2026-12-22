@@ -170,7 +170,7 @@ const featured = [
         { id: 'role', title: 'My role and tools', role: true },
       ],
       linksTitle: 'Visit the shop',
-      links: [{ label: 'Open the shop', href: 'https://daoddoneout.github.io/bikini-bottoms-up/' }],
+      links: [{ label: 'Open the shop', href: 'https://bikini-bottoms-up.vercel.app/' }],
     },
   },
   // Case study built from the Brand Asset Register v1.1, the Branding & Social Media Handoff,
