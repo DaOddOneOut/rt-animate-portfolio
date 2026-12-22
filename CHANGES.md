@@ -5,6 +5,7 @@
 On branch `portfolio-592-lead` only. Owner approved the direction; not merged, not deployed to rtanimate.com.
 
 - 592 in Motion case study published with cover and stills. The piece list now matches the film (Canje pheasant, not minibus). No before image yet, so that pair stays hidden.
+- Added the Bikini Bottoms Up shop as a client project (shown with permission) and credited Claude's assistance on 592.
 - Six concept placeholders and five coursework clips hidden, not deleted (`published: false`, `show: false`).
 - New 30-second reel with music. Official RT. mark fixed in the menu in every style. New Home message.
 

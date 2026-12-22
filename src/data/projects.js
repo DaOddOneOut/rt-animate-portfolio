@@ -43,7 +43,6 @@ const featured = [
   //   592-in-motion.webp, .card.webp, .blur.webp   cover
   //   592-in-motion.still-1.webp, .still-2.webp, .still-3.webp
   //   592-in-motion.render-before.webp, .render-after.webp
-  // OWNER TO CONFIRM: role wording, and whether any AI tool belongs in `tools` for the first 8 pieces.
   {
     slug: '592-in-motion',
     title: '592 in Motion',
@@ -52,8 +51,8 @@ const featured = [
     summary: 'A beat-synced short that celebrates Guyana in eight animated pieces, made in a dithered 3D style.',
     credit: 'Concept, 3D & animation',
     year: 2026,
-    role: 'Concept, 3D modeling, animation, compositing and edit. Self-initiated RT.Animation original.',
-    tools: ['Blender', 'After Effects', 'Illustrator'],
+    role: 'Concept, 3D modeling, animation, compositing and edit, with assistance from Claude. Self-initiated RT.Animation original.', // Claude credit confirmed by the owner Dec 22, 2026
+    tools: ['Blender', 'After Effects', 'Illustrator', 'Claude'],
     aiAssisted: false,
     visual: 'final',
     imageAlt: 'Still from 592 in Motion, an animated short about Guyana',
@@ -120,6 +119,58 @@ const featured = [
       ],
       linksTitle: 'Watch the film',
       links: [{ label: 'Watch on YouTube', href: 'https://youtube.com/shorts/0dCvzArhazE' }],
+    },
+  },
+  // Client website, shown with permission (owner confirmed Dec 22, 2026). The shop's owner stays anonymous:
+  // never add a name or photo here. Facts are from the site's own README and code.
+  {
+    slug: 'bikini-bottoms-up',
+    title: 'Bikini Bottoms Up Online Shop',
+    status: 'real',
+    published: true,
+    summary: 'A mobile-friendly online shop for a swimwear and clothing brand in Guyana, with an inventory the owner runs from a Google Sheet.',
+    credit: 'Website design & development',
+    year: 2026,
+    role: 'Design direction, website design and development, and ongoing updates, with assistance from Claude.',
+    tools: ['HTML & CSS', 'JavaScript', 'Google Sheets', 'Claude'],
+    aiAssisted: false,
+    visual: 'final',
+    imageAlt: 'Bikini Bottoms Up website on desktop and phone, with a Guyana seawall sunset banner',
+    caseStudy: {
+      cover: { caption: 'The home page on desktop and phone.' },
+      blocks: [
+        {
+          id: 'overview',
+          title: 'Project overview',
+          text: [
+            'Bikini Bottoms Up sells swimwear, clothing and accessories in Guyana. The shop needed to work well on phones, show prices in Guyanese dollars, and be simple for the owner to keep up to date.',
+          ],
+          figures: [{ file: 'shop', caption: 'The swimwear page, set underwater.', wide: true }],
+        },
+        {
+          id: 'features',
+          title: 'What it does',
+          list: [
+            'More than 300 products across swimwear, clothing and accessories, with search, filters and sorting.',
+            'The owner updates prices, sizes and stock in a Google Sheet, and the site follows.',
+            'One bag shared across the whole shop, with orders sent on WhatsApp.',
+            'Wishlist, size help and a dark mode.',
+          ],
+          figures: [
+            { file: 'phone-browse', caption: 'Browsing on a phone.' },
+            { file: 'phone-product', caption: 'A product page. AI product visualizations are labeled for shoppers.' },
+          ],
+        },
+        {
+          id: 'banner',
+          title: 'The banner',
+          text: ['The banner sets the name over a Guyana seawall at sunset, with a line of swimwear between two palms and a kite overhead.'],
+          figures: [{ file: 'banner', caption: 'Banner artwork, also used for link previews.', wide: true }],
+        },
+        { id: 'role', title: 'My role and tools', role: true },
+      ],
+      linksTitle: 'Visit the shop',
+      links: [{ label: 'Open the shop', href: 'https://daoddoneout.github.io/bikini-bottoms-up/' }],
     },
   },
   // Case study built from the Brand Asset Register v1.1, the Branding & Social Media Handoff,
